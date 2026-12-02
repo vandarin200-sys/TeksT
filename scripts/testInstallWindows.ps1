@@ -332,6 +332,17 @@ try {
         try { $null = $Zip.CreateEntry('HOST.js') } finally { $Zip.Dispose() }
         Expect-Failure { Install-TypeRPluginManually $PackagePath } '*duplicate package path*'
     }
+    Test 'Local UXP package lookup prefers root, then Releases, then download path' {
+        $LocalSource = Join-Path $Fixture 'local-source'
+        $RootPackage = Join-Path $LocalSource 'UXP-Windows.ccx'
+        $ReleasePackage = Join-Path $LocalSource 'Releases\UXP-Windows.ccx'
+        Assert ((Get-TypeRUxpPackagePath $LocalSource $null) -eq $RootPackage) 'Missing package should preserve the download fallback'
+        Write-Text $ReleasePackage 'release package'
+        Assert ((Get-TypeRUxpPackagePath $LocalSource $null) -eq $ReleasePackage) 'Release package was not selected'
+        Write-Text $RootPackage 'root package'
+        Assert ((Get-TypeRUxpPackagePath $LocalSource $null) -eq $RootPackage) 'Root package should take precedence'
+        Assert ((Get-TypeRUxpPackagePath $LocalSource $PackagePath) -eq [IO.Path]::GetFullPath($PackagePath)) 'Explicit package should take precedence'
+    }
     Test 'Incomplete package cannot replace old plugin' {
         New-Plugin $Direct
         $Zip = [IO.Compression.ZipFile]::Open($PackagePath, 'Update')

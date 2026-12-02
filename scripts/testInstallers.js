@@ -47,7 +47,9 @@ try {
 
   const packageFile = path.join(sandbox, 'TeksT-UXP.ccx');
   fs.writeFileSync(packageFile, zipSync({
-    'manifest.json': strToU8(JSON.stringify({ id: 'com.scanr.typer', name: 'TeksT', version: '3.1.0', host: { app: 'PS', minVersion: '26.0.0' } })),
+    'manifest.json': strToU8(JSON.stringify({ id: 'com.scanr.typer', name: 'TeksT', version: '3.1.0', main: 'index.html', host: { app: 'PS', minVersion: '26.0.0' } })),
+    'host.js': strToU8('// host'),
+    'index.html': strToU8('<html></html>'),
     'web/index.js': strToU8('// panel'),
   }));
   const installUxp = (name, env, source = [packageFile]) => {

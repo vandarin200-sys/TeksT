@@ -347,10 +347,13 @@ Then install the extension with `install_win.cmd` on Windows or `bash install_ma
 | `npm run build_watch` | Rebuild while source files change |
 | `npm run test:build` | Validate generated build artifacts |
 | `npm run build:uxp` | Build the Windows UXP plugin into `uxp/` |
+| `npm run package:uxp:win` | Build `Releases/UXP-Windows.ccx` for a local Windows install |
 | `npm run package:uxp` | Build and verify the Windows and macOS CCX packages |
 | `npm run test:uxp` | Run the UXP plugin's own test suites |
 | `npm run verify` | Run the tests, a production build and the artifact checks |
 | `npm run release` | Do all of the above and generate the release files |
+
+When running `install_win.cmd` from the source folder, it uses `UXP-Windows.ccx` at the root or `Releases/UXP-Windows.ccx` if present before attempting an online download.
 
 [docs/uxp.md](docs/uxp.md) explains how the UXP plugin is put together and what to keep in step when `host.js` changes. [docs/smart-paste.md](docs/smart-paste.md) covers smart paste and paste on click.
 

@@ -1,4 +1,4 @@
-# install.ps1 [-Uxp | -Legacy] [-Silent] [UXP-Windows.ccx]
+Ôªø# install.ps1 [-Uxp | -Legacy] [-Silent] [UXP-Windows.ccx]
 # Without -Uxp or -Legacy an interactive console asks which version to install;
 # a scripted installation (updates, tests) installs the Legacy version.
 param([switch]$Silent, [switch]$Uxp, [switch]$Legacy, [Parameter(Position = 0)][string]$Package, [string[]]$PhotoshopPath)
@@ -8,20 +8,20 @@ $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $OutputEncoding = New-Object System.Text.UTF8Encoding
 
-# Les invites bloquent les installations scriptÈes (CI, irm | iex, agents) :
+# Les invites bloquent les installations script√©es (CI, irm | iex, agents) :
 # on ne demande une touche que dans une vraie console interactive
 $Interactive = -not $Silent
 try {
     if ([Console]::IsInputRedirected) { $Interactive = $false }
 } catch { $Interactive = $false }
 
-# --- 1. DÈfinition robuste du dossier du script ---
-# $PSScriptRoot est une variable native fiable, contrairement ‡ %~dp0 ;
+# --- 1. D√©finition robuste du dossier du script ---
+# $PSScriptRoot est une variable native fiable, contrairement √† %~dp0 ;
 # l'archive est le parent du dossier installer
 $ScriptDir = if ($env:TYPER_INSTALL_SOURCE) { [IO.Path]::GetFullPath($env:TYPER_INSTALL_SOURCE).TrimEnd("\") } else { Split-Path -Parent $PSScriptRoot }
 Set-Location -LiteralPath $ScriptDir
 
-# --- 2. Extraction de la version (plus prÈcis que findstr) ---
+# --- 2. Extraction de la version (plus pr√©cis que findstr) ---
 $ManifestPath = Join-Path $ScriptDir "CSXS\manifest.xml"
 $ExtVersion = "Inconnue"
 # -LiteralPath: a folder named "TeksT [3.0.4]" is not a wildcard pattern
@@ -31,10 +31,10 @@ if (Test-Path -LiteralPath $ManifestPath) {
 }
 
 # --- 3. Langues et messages ---
-# DÈtection de la langue de l'interface utilisateur (ex: fr-FR)
+# D√©tection de la langue de l'interface utilisateur (ex: fr-FR)
 $Lang = $Host.CurrentCulture.TwoLetterISOLanguageName
 
-# Valeurs par dÈfaut (anglais)
+# Valeurs par d√©faut (anglais)
 $msg_close    = "Photoshop is open: close it first."
 $msg_complete = "Installation completed."
 $msg_open     = "Open Photoshop and in the upper menu click the following: [Window] > [Extensions] > [TeksT (CEP)]"
@@ -55,7 +55,7 @@ $msg_legacy_name = "Legacy (CEP)"
 $msg_legacy_desc = "Older and slower."
 $msg_legacy_req = "Photoshop CC 2015 (version 16.0) or later"
 $msg_recommended = "(recommended)"
-$msg_keys = "?/? choose  ∑  Enter install  ∑  Q quit"
+$msg_keys = "?/? choose  ¬∑  Enter install  ¬∑  Q quit"
 $msg_cancelled = "Installation cancelled."
 $msg_choice_prompt = "Your choice [1/2] (Enter = {0})"
 $msg_choose   = "Which version of TeksT do you want to install?"
@@ -75,47 +75,47 @@ $msg_webview2_missing = "No Microsoft Edge WebView2 runtime was found on this co
 
 if ($Lang -eq "fr") {
     $msg_close    = "Photoshop est ouvert : fermez-le d'abord."
-    $msg_complete = "Installation terminÈe."
-    $msg_open     = "Ouvrez Photoshop et dans le menu supÈrieur cliquez sur : [FenÍtre] > [Extensions] > [TeksT (CEP)]"
-    $msg_pause    = "Appuyez sur EntrÈe pour continuer..."
+    $msg_complete = "Installation termin√©e."
+    $msg_open     = "Ouvrez Photoshop et dans le menu sup√©rieur cliquez sur : [Fen√™tre] > [Extensions] > [TeksT (CEP)]"
+    $msg_pause    = "Appuyez sur Entr√©e pour continuer..."
     $msg_missing  = "[ERREUR] Fichier introuvable : {0}"
-    $msg_extract  = "Extrayez toute l'archive : le dossier 'installer' doit rester ‡ cÙtÈ de 'CSXS', 'app', 'icons' et 'locale'."
-    $msg_credits  = "TeksT dÈveloppÈ par Sakushi & SeanR."
-    $msg_typertools = "typertools, dÈveloppÈ par Swirt : https://swirt.github.io/typertools/"
+    $msg_extract  = "Extrayez toute l'archive : le dossier 'installer' doit rester √† c√¥t√© de 'CSXS', 'app', 'icons' et 'locale'."
+    $msg_credits  = "TeksT d√©velopp√© par Sakushi & SeanR."
+    $msg_typertools = "typertools, d√©velopp√© par Swirt : https://swirt.github.io/typertools/"
     $msg_discord  = "Discord de ScanR si besoin d'aide : https://discord.com/invite/Pdmfmqk"
     $msg_title = "Installation de TeksT"
-    $msg_ps_found = "Photoshop dÈtectÈ :"
-    $msg_ps_none = "Photoshop n'a pas ÈtÈ trouvÈ sur cet ordinateur."
+    $msg_ps_found = "Photoshop d√©tect√© :"
+    $msg_ps_none = "Photoshop n'a pas √©t√© trouv√© sur cet ordinateur."
     $msg_uxp_name = "Nouveau TeksT (UXP)"
-    $msg_uxp_desc = "Plus rapide, basÈ sur le framework de plugins le plus rÈcent d'Adobe."
-    $msg_uxp_req = "Photoshop 2025 (version 26.0) ou plus rÈcent"
+    $msg_uxp_desc = "Plus rapide, bas√© sur le framework de plugins le plus r√©cent d'Adobe."
+    $msg_uxp_req = "Photoshop 2025 (version 26.0) ou plus r√©cent"
     $msg_uxp_too_old = "Votre Photoshop est trop ancien pour cette version."
     $msg_legacy_name = "Legacy (CEP)"
     $msg_legacy_desc = "Plus ancienne et plus lente."
-    $msg_legacy_req = "Photoshop CC 2015 (version 16.0) ou plus rÈcent"
-    $msg_recommended = "(recommandÈ)"
-    $msg_keys = "?/? choisir  ∑  EntrÈe installer  ∑  Q quitter"
-    $msg_cancelled = "Installation annulÈe."
-    $msg_choice_prompt = "Votre choix [1/2] (EntrÈe = {0})"
+    $msg_legacy_req = "Photoshop CC 2015 (version 16.0) ou plus r√©cent"
+    $msg_recommended = "(recommand√©)"
+    $msg_keys = "?/? choisir  ¬∑  Entr√©e installer  ¬∑  Q quitter"
+    $msg_cancelled = "Installation annul√©e."
+    $msg_choice_prompt = "Votre choix [1/2] (Entr√©e = {0})"
     $msg_choose   = "Quelle version de TeksT voulez-vous installer ?"
-    $msg_both     = "L'autre version de TeksT est aussi installÈe : n'ouvrez pas les deux panneaux en mÍme temps (chaque raccourci s'exÈcuterait deux fois)."
-    $msg_uxp_download = "TÈlÈchargement du nouveau TeksT (UXP)..."
+    $msg_both     = "L'autre version de TeksT est aussi install√©e : n'ouvrez pas les deux panneaux en m√™me temps (chaque raccourci s'ex√©cuterait deux fois)."
+    $msg_uxp_download = "T√©l√©chargement du nouveau TeksT (UXP)..."
     $msg_uxp_installing = "Installation du nouveau TeksT (UXP)..."
-    $msg_uxp_complete = "TeksT est installÈ : dans Photoshop, ouvrez-le depuis le menu [Plug-ins] > [TeksT]. Si TeksT Ètait dÈj‡ installÈ, redÈmarrez Photoshop."
-    $msg_uxp_complete_manual = "TeksT est installÈ : redÈmarrez Photoshop s'il est ouvert, puis ouvrez TeksT depuis le menu [Plug-ins] > [TeksT]."
-    $msg_status_update = "Version installÈe : {old}, mise ‡ jour vers {new}"
-    $msg_status_current = "Version installÈe : {new}, ‡ jour"
-    $msg_status_newer = "Version installÈe : {old}, plus rÈcente que cette archive ({new})"
-    $msg_choose_update = "Quelle version de TeksT voulez-vous mettre ‡ jour ou installer ?"
-    $msg_updated = "TeksT a ÈtÈ mis ‡ jour : {old} ? {new}"
-    $msg_uxp_failed = "L'installation a ÈchouÈ. Consultez l'erreur ci-dessus ; aucun succËs n'a ÈtÈ confirmÈ."
-    $msg_uxp_damaged = "Le tÈlÈchargement de TeksT est endommagÈ : relancez cet installateur."
-    $msg_webview2_missing = "Aucun composant Microsoft Edge WebView2 n'a ÈtÈ trouvÈ sur cet ordinateur : sans lui, Photoshop ne peut pas afficher le nouveau TeksT (ni son Ècran d'accueil). Installez-le depuis https://developer.microsoft.com/microsoft-edge/webview2/ puis redÈmarrez Photoshop."
+    $msg_uxp_complete = "TeksT est install√© : dans Photoshop, ouvrez-le depuis le menu [Plug-ins] > [TeksT]. Si TeksT √©tait d√©j√† install√©, red√©marrez Photoshop."
+    $msg_uxp_complete_manual = "TeksT est install√© : red√©marrez Photoshop s'il est ouvert, puis ouvrez TeksT depuis le menu [Plug-ins] > [TeksT]."
+    $msg_status_update = "Version install√©e : {old}, mise √† jour vers {new}"
+    $msg_status_current = "Version install√©e : {new}, √† jour"
+    $msg_status_newer = "Version install√©e : {old}, plus r√©cente que cette archive ({new})"
+    $msg_choose_update = "Quelle version de TeksT voulez-vous mettre √† jour ou installer ?"
+    $msg_updated = "TeksT a √©t√© mis √† jour : {old} ? {new}"
+    $msg_uxp_failed = "L'installation a √©chou√©. Consultez l'erreur ci-dessus ; aucun succ√®s n'a √©t√© confirm√©."
+    $msg_uxp_damaged = "Le t√©l√©chargement de TeksT est endommag√© : relancez cet installateur."
+    $msg_webview2_missing = "Aucun composant Microsoft Edge WebView2 n'a √©t√© trouv√© sur cet ordinateur : sans lui, Photoshop ne peut pas afficher le nouveau TeksT (ni son √©cran d'accueil). Installez-le depuis https://developer.microsoft.com/microsoft-edge/webview2/ puis red√©marrez Photoshop."
 }
 elseif ($Lang -eq "es") {
-    $msg_close    = "Photoshop est· abierto: ciÈrralo primero."
-    $msg_complete = "InstalaciÛn completada."
-    $msg_open     = "Abre Photoshop y en el men˙ superior haz clic en lo siguiente: [Ventana] > [Extensiones] > [TeksT (CEP)]"
+    $msg_close    = "Photoshop est√° abierto: ci√©rralo primero."
+    $msg_complete = "Instalaci√≥n completada."
+    $msg_open     = "Abre Photoshop y en el men√∫ superior haz clic en lo siguiente: [Ventana] > [Extensiones] > [TeksT (CEP)]"
     $msg_pause    = "Presiona Enter para continuar..."
     $msg_missing  = "[ERROR] Archivo no encontrado: {0}"
     $msg_extract  = "Extrae todo el archivo: la carpeta 'installer' debe quedar junto a 'CSXS', 'app', 'icons' y 'locale'."
@@ -124,71 +124,71 @@ elseif ($Lang -eq "es") {
     $msg_discord  = "Discord de ScanR si necesitas ayuda: https://discord.com/invite/Pdmfmqk"
     $msg_title = "Instalador de TeksT"
     $msg_ps_found = "Photoshop detectado:"
-    $msg_ps_none = "No se encontrÛ Photoshop en este ordenador."
+    $msg_ps_none = "No se encontr√≥ Photoshop en este ordenador."
     $msg_uxp_name = "Nuevo TeksT (UXP)"
-    $msg_uxp_desc = "M·s r·pido, basado en el framework de plugins m·s reciente de Adobe."
-    $msg_uxp_req = "Photoshop 2025 (versiÛn 26.0) o posterior"
-    $msg_uxp_too_old = "Tu Photoshop es demasiado antiguo para esta versiÛn."
+    $msg_uxp_desc = "M√°s r√°pido, basado en el framework de plugins m√°s reciente de Adobe."
+    $msg_uxp_req = "Photoshop 2025 (versi√≥n 26.0) o posterior"
+    $msg_uxp_too_old = "Tu Photoshop es demasiado antiguo para esta versi√≥n."
     $msg_legacy_name = "Legacy (CEP)"
-    $msg_legacy_desc = "M·s antigua y lenta."
-    $msg_legacy_req = "Photoshop CC 2015 (versiÛn 16.0) o posterior"
+    $msg_legacy_desc = "M√°s antigua y lenta."
+    $msg_legacy_req = "Photoshop CC 2015 (versi√≥n 16.0) o posterior"
     $msg_recommended = "(recomendado)"
-    $msg_keys = "?/? elegir  ∑  Enter instalar  ∑  Q salir"
-    $msg_cancelled = "InstalaciÛn cancelada."
-    $msg_choice_prompt = "Tu elecciÛn [1/2] (Enter = {0})"
-    $msg_choose   = "øQuÈ versiÛn de TeksT quieres instalar?"
-    $msg_both     = "La otra versiÛn de TeksT tambiÈn est· instalada: no abras ambos paneles a la vez (cada atajo se ejecutarÌa dos veces)."
+    $msg_keys = "?/? elegir  ¬∑  Enter instalar  ¬∑  Q salir"
+    $msg_cancelled = "Instalaci√≥n cancelada."
+    $msg_choice_prompt = "Tu elecci√≥n [1/2] (Enter = {0})"
+    $msg_choose   = "¬øQu√© versi√≥n de TeksT quieres instalar?"
+    $msg_both     = "La otra versi√≥n de TeksT tambi√©n est√° instalada: no abras ambos paneles a la vez (cada atajo se ejecutar√≠a dos veces)."
     $msg_uxp_download = "Descargando el nuevo TeksT (UXP)..."
     $msg_uxp_installing = "Instalando el nuevo TeksT (UXP)..."
-    $msg_uxp_complete = "TeksT est· instalado: en Photoshop, ·brelo desde el men˙ [Plugins] > [TeksT]. Si TeksT ya estaba instalado, reinicia Photoshop."
-    $msg_uxp_complete_manual = "TeksT est· instalado: reinicia Photoshop si est· abierto y abre TeksT desde el men˙ [Plugins] > [TeksT]."
-    $msg_status_update = "VersiÛn instalada: {old}, se actualiza a {new}"
-    $msg_status_current = "VersiÛn instalada: {new}, al dÌa"
-    $msg_status_newer = "VersiÛn instalada: {old}, m·s reciente que este archivo ({new})"
-    $msg_choose_update = "øQuÈ versiÛn de TeksT quieres actualizar o instalar?"
+    $msg_uxp_complete = "TeksT est√° instalado: en Photoshop, √°brelo desde el men√∫ [Plugins] > [TeksT]. Si TeksT ya estaba instalado, reinicia Photoshop."
+    $msg_uxp_complete_manual = "TeksT est√° instalado: reinicia Photoshop si est√° abierto y abre TeksT desde el men√∫ [Plugins] > [TeksT]."
+    $msg_status_update = "Versi√≥n instalada: {old}, se actualiza a {new}"
+    $msg_status_current = "Versi√≥n instalada: {new}, al d√≠a"
+    $msg_status_newer = "Versi√≥n instalada: {old}, m√°s reciente que este archivo ({new})"
+    $msg_choose_update = "¬øQu√© versi√≥n de TeksT quieres actualizar o instalar?"
     $msg_updated = "TeksT se ha actualizado: {old} ? {new}"
-    $msg_uxp_failed = "La instalaciÛn fallÛ. Consulta el error anterior."
-    $msg_uxp_damaged = "La descarga de TeksT est· daÒada: vuelve a ejecutar este instalador."
-    $msg_webview2_missing = "No se encontrÛ el componente Microsoft Edge WebView2 en este equipo: sin Èl, Photoshop no puede mostrar el nuevo TeksT (ni su pantalla de inicio). Inst·lalo desde https://developer.microsoft.com/microsoft-edge/webview2/ y reinicia Photoshop."
+    $msg_uxp_failed = "La instalaci√≥n fall√≥. Consulta el error anterior."
+    $msg_uxp_damaged = "La descarga de TeksT est√° da√±ada: vuelve a ejecutar este instalador."
+    $msg_webview2_missing = "No se encontr√≥ el componente Microsoft Edge WebView2 en este equipo: sin √©l, Photoshop no puede mostrar el nuevo TeksT (ni su pantalla de inicio). Inst√°lalo desde https://developer.microsoft.com/microsoft-edge/webview2/ y reinicia Photoshop."
 }
 elseif ($Lang -eq "pt") {
-    $msg_close    = "O Photoshop est· aberto: feche-o primeiro."
-    $msg_complete = "InstalaÁ„o concluÌda."
-    $msg_open     = "Abra o Photoshop e no menu superior clique em: [Janela] > [Extensıes] > [TeksT (CEP)]"
+    $msg_close    = "O Photoshop est√° aberto: feche-o primeiro."
+    $msg_complete = "Instala√ß√£o conclu√≠da."
+    $msg_open     = "Abra o Photoshop e no menu superior clique em: [Janela] > [Extens√µes] > [TeksT (CEP)]"
     $msg_pause    = "Pressione Enter para continuar..."
-    $msg_missing  = "[ERRO] Arquivo n„o encontrado: {0}"
+    $msg_missing  = "[ERRO] Arquivo n√£o encontrado: {0}"
     $msg_extract  = "Extraia todo o arquivo: a pasta 'installer' deve ficar ao lado de 'CSXS', 'app', 'icons' e 'locale'."
     $msg_credits  = "TeksT desenvolvido por Sakushi & SeanR."
     $msg_typertools = "typertools, desenvolvido por Swirt: https://swirt.github.io/typertools/"
     $msg_discord  = "Discord do ScanR se precisar de ajuda: https://discord.com/invite/Pdmfmqk"
     $msg_title = "Instalador do TeksT"
     $msg_ps_found = "Photoshop detectado:"
-    $msg_ps_none = "O Photoshop n„o foi encontrado neste computador."
+    $msg_ps_none = "O Photoshop n√£o foi encontrado neste computador."
     $msg_uxp_name = "Novo TeksT (UXP)"
-    $msg_uxp_desc = "Mais r·pido, baseado no framework de plugins mais recente da Adobe."
-    $msg_uxp_req = "Photoshop 2025 (vers„o 26.0) ou mais recente"
-    $msg_uxp_too_old = "O seu Photoshop È antigo demais para esta vers„o."
+    $msg_uxp_desc = "Mais r√°pido, baseado no framework de plugins mais recente da Adobe."
+    $msg_uxp_req = "Photoshop 2025 (vers√£o 26.0) ou mais recente"
+    $msg_uxp_too_old = "O seu Photoshop √© antigo demais para esta vers√£o."
     $msg_legacy_name = "Legacy (CEP)"
     $msg_legacy_desc = "Mais antiga e lenta."
-    $msg_legacy_req = "Photoshop CC 2015 (vers„o 16.0) ou mais recente"
+    $msg_legacy_req = "Photoshop CC 2015 (vers√£o 16.0) ou mais recente"
     $msg_recommended = "(recomendado)"
-    $msg_keys = "?/? escolher  ∑  Enter instalar  ∑  Q sair"
-    $msg_cancelled = "InstalaÁ„o cancelada."
+    $msg_keys = "?/? escolher  ¬∑  Enter instalar  ¬∑  Q sair"
+    $msg_cancelled = "Instala√ß√£o cancelada."
     $msg_choice_prompt = "Sua escolha [1/2] (Enter = {0})"
-    $msg_choose   = "Qual vers„o do TeksT vocÍ quer instalar?"
-    $msg_both     = "A outra vers„o do TeksT tambÈm est· instalada: n„o abra os dois painÈis ao mesmo tempo (cada atalho seria executado duas vezes)."
+    $msg_choose   = "Qual vers√£o do TeksT voc√™ quer instalar?"
+    $msg_both     = "A outra vers√£o do TeksT tamb√©m est√° instalada: n√£o abra os dois pain√©is ao mesmo tempo (cada atalho seria executado duas vezes)."
     $msg_uxp_download = "Baixando o novo TeksT (UXP)..."
     $msg_uxp_installing = "Instalando o novo TeksT (UXP)..."
-    $msg_uxp_complete = "O TeksT est· instalado: no Photoshop, abra-o pelo menu [Plug-ins] > [TeksT]. Se o TeksT j· estava instalado, reinicie o Photoshop."
-    $msg_uxp_complete_manual = "O TeksT est· instalado: reinicie o Photoshop se estiver aberto e abra o TeksT pelo menu [Plug-ins] > [TeksT]."
-    $msg_status_update = "Vers„o instalada: {old}, atualiza para {new}"
-    $msg_status_current = "Vers„o instalada: {new}, atualizada"
-    $msg_status_newer = "Vers„o instalada: {old}, mais recente que este arquivo ({new})"
-    $msg_choose_update = "Qual vers„o do TeksT vocÍ quer atualizar ou instalar?"
+    $msg_uxp_complete = "O TeksT est√° instalado: no Photoshop, abra-o pelo menu [Plug-ins] > [TeksT]. Se o TeksT j√° estava instalado, reinicie o Photoshop."
+    $msg_uxp_complete_manual = "O TeksT est√° instalado: reinicie o Photoshop se estiver aberto e abra o TeksT pelo menu [Plug-ins] > [TeksT]."
+    $msg_status_update = "Vers√£o instalada: {old}, atualiza para {new}"
+    $msg_status_current = "Vers√£o instalada: {new}, atualizada"
+    $msg_status_newer = "Vers√£o instalada: {old}, mais recente que este arquivo ({new})"
+    $msg_choose_update = "Qual vers√£o do TeksT voc√™ quer atualizar ou instalar?"
     $msg_updated = "O TeksT foi atualizado: {old} ? {new}"
-    $msg_uxp_failed = "A instalaÁ„o falhou. Consulte o erro acima."
-    $msg_uxp_damaged = "O download do TeksT est· danificado: execute este instalador novamente."
-    $msg_webview2_missing = "Nenhum componente Microsoft Edge WebView2 foi encontrado neste computador: sem ele, o Photoshop n„o consegue exibir o novo TeksT (nem a sua tela inicial). Instale-o em https://developer.microsoft.com/microsoft-edge/webview2/ e reinicie o Photoshop."
+    $msg_uxp_failed = "A instala√ß√£o falhou. Consulte o erro acima."
+    $msg_uxp_damaged = "O download do TeksT est√° danificado: execute este instalador novamente."
+    $msg_webview2_missing = "Nenhum componente Microsoft Edge WebView2 foi encontrado neste computador: sem ele, o Photoshop n√£o consegue exibir o novo TeksT (nem a sua tela inicial). Instale-o em https://developer.microsoft.com/microsoft-edge/webview2/ e reinicie o Photoshop."
 }
 
 # Whether the console can draw: colors and the arrow menu need a real one
@@ -202,9 +202,9 @@ function Write-TypeRHeader {
     $Line = '-' * ($Title.Length + 4)
     Write-Host ""
     Write-Host "  +$Line+" -ForegroundColor Cyan
-    Write-Host "  ¶  " -ForegroundColor Cyan -NoNewline
+    Write-Host "  ¬¶  " -ForegroundColor Cyan -NoNewline
     Write-Host $Title -ForegroundColor White -NoNewline
-    Write-Host "  ¶" -ForegroundColor Cyan
+    Write-Host "  ¬¶" -ForegroundColor Cyan
     Write-Host "  +$Line+" -ForegroundColor Cyan
     Write-Host ""
 }
@@ -921,8 +921,17 @@ function Test-TypeRWebView2Runtime {
 
 # --- 5. UXP: install directly and verify actual files, never trust UPIA's
 # exit code (it can report success without installing anything).
+function Get-TypeRUxpPackagePath([string]$ScriptDirectory, [string]$Package) {
+    if ($Package) { return [IO.Path]::GetFullPath($Package) }
+    $RootPackage = Join-Path $ScriptDirectory 'UXP-Windows.ccx'
+    $ReleasePackage = Join-Path $ScriptDirectory 'Releases\UXP-Windows.ccx'
+    if (Test-Path -LiteralPath $RootPackage -PathType Leaf) { return $RootPackage }
+    if (Test-Path -LiteralPath $ReleasePackage -PathType Leaf) { return $ReleasePackage }
+    return $RootPackage
+}
+
 if ($Edition -eq 'uxp') {
-    $Source = if ($Package) { [IO.Path]::GetFullPath($Package) } else { Join-Path $ScriptDir 'UXP-Windows.ccx' }
+    $Source = Get-TypeRUxpPackagePath $ScriptDir $Package
     $Work = Join-Path ([IO.Path]::GetTempPath()) ('TeksT-UXP-' + [Guid]::NewGuid().ToString('N') + '.ccx')
     $CompleteMessage = $null
     try {
