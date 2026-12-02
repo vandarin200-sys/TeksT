@@ -1,0 +1,26 @@
+const assert = require('assert');
+const load = require('./helpers/loadAppModule')();
+const { mergeLocaleBundle, findLocaleFallback } = load('app_src/localeBundle.js');
+// Photoshop's Spanish is es_ES or es_MX: the es_SP folder is read for both
+const folders = ['fr_FR', 'es_SP', 'pt_BR'];
+assert.strictEqual(findLocaleFallback('es_MX', folders), 'es_SP');
+assert.strictEqual(findLocaleFallback('es_ES', folders), 'es_SP');
+assert.strictEqual(findLocaleFallback('fr_FR', folders), null, 'an exact folder needs no fallback');
+assert.strictEqual(findLocaleFallback('en_GB', folders), null, 'English is the default file');
+assert.strictEqual(findLocaleFallback('ja_JP', folders), null);
+assert.strictEqual(findLocaleFallback('', folders), null);
+assert.deepStrictEqual(mergeLocaleBundle({ close: 'Close', newKey: 'Fallback' }, { close: 'Fermer' }), { close: 'Fermer', newKey: 'Fallback' });
+assert.strictEqual(mergeLocaleBundle({ close: 'Close' }, { close: 'Fermer' }, { close: 'Schließen' }).close, 'Schließen');
+const { registerModalClose, requestModalClose } = load('app_src/modalClose.js');
+let busy = true, closed = 0, fallbacks = 0;
+const cleanup = registerModalClose(() => { if (!busy) closed++; });
+requestModalClose(() => fallbacks++);
+assert.strictEqual(closed, 0);
+assert.strictEqual(fallbacks, 0);
+busy = false;
+requestModalClose(() => fallbacks++);
+assert.strictEqual(closed, 1);
+cleanup();
+requestModalClose(() => fallbacks++);
+assert.strictEqual(fallbacks, 1);
+console.log('Modal closing and locale fallback tests passed');
