@@ -8,8 +8,8 @@ export interface TypographyConfig {
   horizontalScale?: number;
   verticalScale?: number;
   fill?: string;
-  stroke?: { color: string; width: number };
-  shadow?: { color: string; distance: number; angle: number; blur: number; opacity: number };
+  stroke?: { enabled: boolean; color: string; width: number };
+  shadow?: { enabled: boolean; color: string; distance: number; angle: number; blur: number; opacity: number };
 }
 
 export class TypographyEngine {

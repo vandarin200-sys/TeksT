@@ -11,7 +11,8 @@ esbuild.build({
   bundle: true,
   format: "cjs",
   platform: "node",
-  target: ["node24"],
+  target: ["node18"],
+  external: ["photoshop", "uxp"],
 }).then(() => {
   const result = require("child_process").spawnSync(process.execPath, ["--test", outfile], { stdio: "inherit" });
   process.exit(result.status === null ? 1 : result.status);

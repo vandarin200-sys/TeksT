@@ -11,7 +11,7 @@
 }
 
 * { box-sizing: border-box; }
-html, body { width: 100%; min-width: 340px; height: 100%; margin: 0; background: var(--bg); color: var(--text); font-family: "Segoe UI", Arial, sans-serif; font-size: 12px; }
+html, body { width: 100%; min-width: 340px; height: 100%; min-height: 100vh; margin: 0; background: var(--bg); color: var(--text); font-family: "Segoe UI", Arial, sans-serif; font-size: 12px; }
 button, input, select { font: inherit; }
 button, select, input { border: 1px solid var(--line); border-radius: 5px; color: var(--text); background: var(--panel-2); }
 button { min-height: 30px; padding: 5px 10px; cursor: pointer; }
@@ -23,7 +23,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 input[type="color"] { width: 44px; height: 30px; padding: 2px; }
 label { display: grid; gap: 5px; color: var(--muted); }
 
-#app { display: grid; grid-template-rows: 48px 44px minmax(0, 1fr) 48px; height: 100%; }
+#app { display: grid; grid-template-rows: 48px 44px minmax(0, 1fr) 48px; height: 100%; min-height: 100vh; }
 .topbar { display: flex; align-items: center; justify-content: space-between; padding: 0 12px; border-bottom: 1px solid var(--line); }
 .brand { display: flex; align-items: center; gap: 7px; }
 .brand-mark { display: grid; place-items: center; width: 27px; height: 27px; border-radius: 7px; background: linear-gradient(135deg, #ffcf5a, #ff5d78); color: #17191d; font-size: 17px; font-weight: 900; }

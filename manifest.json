@@ -1,7 +1,7 @@
 {
   "id": "com.teksT.photoshop",
   "name": "TeksT",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "main": "index.html",
   "manifestVersion": 5,
   "host": {
@@ -11,7 +11,7 @@
   "entrypoints": [
     {
       "type": "panel",
-      "id": "teksT.panel",
+      "id": "tekstPanel",
       "label": {
         "default": "TeksT"
       },

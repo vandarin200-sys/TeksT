@@ -1,6 +1,6 @@
 {
   "name": "tekst-v2",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "private": true,
   "description": "Advanced Photoshop typography, SFX, and style generator.",
   "scripts": {
@@ -10,6 +10,8 @@
     "package": "npm run build"
   },
   "devDependencies": {
-    "esbuild": "^0.27.1"
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.27.1",
+    "typescript": "^5.7.2"
   }
 }

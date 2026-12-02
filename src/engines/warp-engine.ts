@@ -30,18 +30,25 @@ export class WarpEngine {
     const style = this.isNativeStyle(config.style) ? config.style : "none";
     return {
       style,
-      bend: Math.max(-100, Math.min(100, config.bend)),
-      horizontalDistortion: Math.max(-100, Math.min(100, config.horizontalDistortion)),
-      verticalDistortion: Math.max(-100, Math.min(100, config.verticalDistortion)),
+      bend: clampWarpValue(config.bend),
+      horizontalDistortion: clampWarpValue(config.horizontalDistortion),
+      verticalDistortion: clampWarpValue(config.verticalDistortion),
       direction: config.direction === "vertical" ? "vertical" : "horizontal",
     };
   }
 
   apply(config: WarpConfig) {
+    if (!this.isNativeStyle(config.style)) {
+      return Promise.reject(new Error(`Warp style "${String(config.style)}" is not supported in this Photoshop UXP version.`));
+    }
     return this.adapter.setWarp(this.normalize(config));
   }
 
   reset() {
     return this.adapter.resetWarp();
   }
+}
+
+function clampWarpValue(value: number): number {
+  return Number.isFinite(value) ? Math.max(-100, Math.min(100, value)) : 0;
 }

@@ -25,6 +25,8 @@ The build creates `dist/main.js`. The plugin entrypoint is `index.html`.
 4. Choose **Load**.
 5. Open a document in Photoshop and load the TeksT panel from Plugins.
 
+When updating an older TeksT installation, remove the old entry from UXP Developer Tool and add this folder's `manifest.json` again. Confirm the loaded plugin version is **2.0.1**; older packaged copies may still contain inline scripts that UXP refuses to execute.
+
 ## Usage
 
 1. Select one or more text layers.

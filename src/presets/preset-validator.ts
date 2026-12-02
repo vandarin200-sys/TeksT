@@ -13,57 +13,105 @@ export interface Preset {
 }
 
 export function validatePreset(value: unknown): Preset {
-  if (!value || typeof value !== "object") throw new Error("Preset must be a JSON object.");
-  const preset = value as Record<string, any>;
-  if (!preset.id || typeof preset.id !== "string") throw new Error("Preset id is required.");
-  if (!preset.name || typeof preset.name !== "string") throw new Error("Preset name is required.");
-  if (!preset.category || typeof preset.category !== "string") throw new Error("Preset category is required.");
-  if (!preset.font || typeof preset.font.family !== "string") throw new Error("Preset font.family is required.");
-  if (!preset.warp || typeof preset.warp.style !== "string") throw new Error("Preset warp.style is required.");
+  if (!isPlainObject(value)) throw new Error("Preset must be a JSON object.");
+  const preset = value as Record<string, unknown>;
+  if (typeof preset.id !== "string" || !preset.id.trim()) throw new Error("Preset id is required.");
+  if (typeof preset.name !== "string" || !preset.name.trim()) throw new Error("Preset name is required.");
+  if (typeof preset.category !== "string" || !preset.category.trim()) throw new Error("Preset category is required.");
+  if (!isPlainObject(preset.font) || typeof preset.font.family !== "string" || !preset.font.family.trim()) {
+    throw new Error("Preset font.family is required.");
+  }
+  if (!isPlainObject(preset.warp) || typeof preset.warp.style !== "string" || !preset.warp.style.trim()) {
+    throw new Error("Preset warp.style is required.");
+  }
+  const font = preset.font as Record<string, unknown>;
+  const warp = preset.warp as Record<string, unknown>;
+  const typography = isPlainObject(preset.typography) ? preset.typography : {};
+  const fill = isPlainObject(preset.fill) ? preset.fill : {};
+  const stroke = isPlainObject(preset.stroke) ? preset.stroke : {};
+  const shadow = isPlainObject(preset.shadow) ? preset.shadow : {};
 
   return {
-    id: preset.id,
-    name: preset.name,
-    category: preset.category,
+    id: safeText(preset.id, 100),
+    name: safeText(preset.name, 120),
+    category: safeText(preset.category, 80),
     favorite: Boolean(preset.favorite),
-    font: { family: preset.font.family, style: typeof preset.font.style === "string" ? preset.font.style : "Regular" },
+    font: {
+      family: safeText(font.family, 160),
+      style: typeof font.style === "string" ? safeText(font.style, 80, "Regular") : "Regular",
+    },
     typography: {
-      size: clampNumber(preset.typography?.size, 1, 5400, 120),
-      tracking: clampNumber(preset.typography?.tracking, -1000, 1000, 0),
-      leading: clampNumber(preset.typography?.leading, 0, 4999.99, 144),
-      horizontalScale: clampNumber(preset.typography?.horizontalScale, 0, 1000, 100),
-      verticalScale: clampNumber(preset.typography?.verticalScale, 0, 1000, 100),
+      size: clampNumber(typography.size, 1, 5400, 120),
+      tracking: clampNumber(typography.tracking, -1000, 1000, 0),
+      leading: clampNumber(typography.leading, 0, 4999.99, 144),
+      horizontalScale: clampNumber(typography.horizontalScale, 0, 1000, 100),
+      verticalScale: clampNumber(typography.verticalScale, 0, 1000, 100),
     },
     warp: {
-      type: preset.warp.type === "custom" ? "custom" : "native",
-      style: preset.warp.style,
-      bend: clampNumber(preset.warp.bend, -100, 100, 0),
-      horizontalDistortion: clampNumber(preset.warp.horizontalDistortion, -100, 100, 0),
-      verticalDistortion: clampNumber(preset.warp.verticalDistortion, -100, 100, 0),
-      direction: preset.warp.direction === "vertical" ? "vertical" : "horizontal",
+      type: warp.type === "custom" ? "custom" : "native",
+      style: safeText(warp.style, 40, "none"),
+      bend: clampNumber(warp.bend, -100, 100, 0),
+      horizontalDistortion: clampNumber(warp.horizontalDistortion, -100, 100, 0),
+      verticalDistortion: clampNumber(warp.verticalDistortion, -100, 100, 0),
+      direction: warp.direction === "vertical" ? "vertical" : "horizontal",
     },
     fill: {
-      type: preset.fill?.type === "linear" || preset.fill?.type === "radial" ? preset.fill.type : "solid",
-      color: validHex(preset.fill?.color) ? preset.fill.color : "#ffffff",
-      stops: Array.isArray(preset.fill?.stops) ? preset.fill.stops : undefined,
+      type: fill.type === "linear" || fill.type === "radial" ? fill.type : "solid",
+      color: validHex(fill.color) ? fill.color : "#ffffff",
+      stops: Array.isArray(fill.stops) ? sanitizeStops(fill.stops) : undefined,
     },
     stroke: {
-      enabled: Boolean(preset.stroke?.enabled),
-      color: validHex(preset.stroke?.color) ? preset.stroke.color : "#000000",
-      width: clampNumber(preset.stroke?.width, 0, 30, 0),
-      position: preset.stroke?.position === "inside" || preset.stroke?.position === "center" ? preset.stroke.position : "outside",
-      multiple: Array.isArray(preset.stroke?.multiple) ? preset.stroke.multiple.map((n: number) => clampNumber(n, 0, 30, 0)) : [],
+      enabled: Boolean(stroke.enabled),
+      color: validHex(stroke.color) ? stroke.color : "#000000",
+      width: clampNumber(stroke.width, 0, 30, 0),
+      position: stroke.position === "inside" || stroke.position === "center" ? stroke.position : "outside",
+      multiple: Array.isArray(stroke.multiple)
+        ? stroke.multiple.slice(0, 20).map((n) => clampNumber(n, 0, 30, 0))
+        : [],
     },
     shadow: {
-      enabled: Boolean(preset.shadow?.enabled),
-      distance: clampNumber(preset.shadow?.distance, -300, 300, 0),
-      angle: clampNumber(preset.shadow?.angle, -180, 180, 120),
-      blur: clampNumber(preset.shadow?.blur, 0, 250, 0),
-      opacity: clampNumber(preset.shadow?.opacity, 0, 100, 75),
-      color: validHex(preset.shadow?.color) ? preset.shadow.color : "#000000",
+      enabled: Boolean(shadow.enabled),
+      distance: clampNumber(shadow.distance, -300, 300, 0),
+      angle: clampNumber(shadow.angle, -180, 180, 120),
+      blur: clampNumber(shadow.blur, 0, 250, 0),
+      opacity: clampNumber(shadow.opacity, 0, 100, 75),
+      color: validHex(shadow.color) ? shadow.color : "#000000",
     },
-    effects: preset.effects && typeof preset.effects === "object" ? preset.effects : {},
+    effects: sanitizeEffects(preset.effects),
   };
+}
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const prototype = Object.getPrototypeOf(value);
+  return prototype === Object.prototype;
+}
+
+function safeText(value: unknown, maxLength: number, fallback = ""): string {
+  if (typeof value !== "string") return fallback;
+  const text = value.replace(/[\u0000-\u001F\u007F]/g, "").trim();
+  return text ? text.slice(0, maxLength) : fallback;
+}
+
+function sanitizeEffects(value: unknown): Record<string, unknown> {
+  if (!isPlainObject(value)) return {};
+  const allowed = ["outerGlow", "gradientOverlay"];
+  const result: Record<string, unknown> = {};
+  for (const key of allowed) {
+    if (typeof value[key] === "boolean" || typeof value[key] === "string" || typeof value[key] === "number") {
+      result[key] = value[key];
+    }
+  }
+  return result;
+}
+
+function sanitizeStops(value: unknown[]): Array<{ offset: number; color: string }> | undefined {
+  const stops = value.slice(0, 20).flatMap((item) => {
+    if (!isPlainObject(item)) return [];
+    if (!validHex(item.color)) return [];
+    return [{ offset: clampNumber(item.offset, 0, 100, 0), color: item.color }];
+  });
+  return stops.length ? stops : undefined;
 }
 
 function validHex(value: unknown): value is string {
