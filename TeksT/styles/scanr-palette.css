@@ -1,0 +1,40 @@
+/* ScanR/TypeR palette overrides for dark theme */
+.dark .dark\:bg-dark-surface { background-color: #383838 !important; }
+.dark .dark\:bg-dark-surface-dim { background-color: #2E2E2E !important; }
+.dark .dark\:bg-dark-surface-bright { background-color: #545454 !important; }
+.dark .dark\:bg-dark-surface-container-lowest { background-color: #2B2B2B !important; }
+.dark .dark\:bg-dark-surface-container-low { background-color: #3E3E3E !important; }
+.dark .dark\:bg-dark-surface-container { background-color: #4A4A4A !important; }
+.dark .dark\:bg-dark-surface-container-high { background-color: #545454 !important; }
+.dark .dark\:bg-dark-surface-container-highest { background-color: #5E5E5E !important; }
+.dark .dark\:bg-dark-primary-container { background-color: #0E6AC7 !important; }
+.dark .dark\:bg-dark-error-container { background-color: #5C2323 !important; }
+.dark .dark\:bg-dark-inverse-surface { background-color: #ECECEC !important; }
+
+.dark .dark\:text-dark-on-surface { color: #ECECEC !important; }
+.dark .dark\:text-dark-on-surface-variant { color: #C2C2C2 !important; }
+.dark .dark\:text-dark-outline { color: #8A8A8A !important; }
+.dark .dark\:text-dark-primary-container { color: #FFFFFF !important; }
+.dark .dark\:text-dark-error { color: #FFA4A4 !important; }
+.dark .dark\:text-dark-inverse-on-surface { color: #2B2B2B !important; }
+
+.dark .dark\:border-dark-outline { border-color: #636363 !important; }
+.dark .dark\:border-dark-outline-variant { border-color: #636363 !important; }
+.dark .dark\:border-dark-primary-container { border-color: #0E6AC7 !important; }
+
+/* preview stage dark */
+.bg-preview-stage, .dark .dark\:bg-preview-stage { background-color: #1E1E1E !important; }
+
+/* light theme also aligned (optional, dark-only app) */
+.bg-light-surface { background-color: #F9F9FF; }
+.bg-light-surface-container-lowest { background-color: #FFFFFF; }
+.bg-light-primary-container { background-color: #0E6AC7; }
+
+/* hover variants */
+.dark .dark\:hover\:bg-dark-surface-container-high:hover { background-color: #545454 !important; }
+.dark .dark\:hover\:bg-dark-surface-container-highest:hover { background-color: #5E5E5E !important; }
+.dark .dark\:hover\:bg-dark-error-container:hover { background-color: #5C2323 !important; }
+.dark .dark\:hover\:text-dark-on-surface:hover { color: #ECECEC !important; }
+
+/* focus border */
+.dark .dark\:focus\:border-dark-primary-container:focus { border-color: #0E6AC7 !important; }

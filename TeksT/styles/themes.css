@@ -1,0 +1,49 @@
+:root {
+  --ps-bg-panel: #383838;
+  --ps-bg-surface: #2E2E2E;
+  --ps-bg-elevated: #3E3E3E;
+  --ps-bg-input: #2B2B2B;
+  --ps-bg-container: #4A4A4A;
+  --ps-bg-container-high: #545454;
+  --ps-bg-container-highest: #5E5E5E;
+  --ps-bg-preview: #1E1E1E;
+  --ps-border-subtle: #636363;
+  --ps-border-strong: #6B6B6B;
+  --ps-outline: #8A8A8A;
+  --ps-text-primary: #ECECEC;
+  --ps-text-secondary: #C2C2C2;
+  --ps-text-muted: #8A8A8A;
+  --ps-accent: #0E6AC7;
+  --ps-accent-hover: #1473E6;
+  --ps-accent-subtle: rgba(14, 106, 199, 0.16);
+  --ps-success: #34C759;
+  --ps-warning: #F59E0B;
+  --ps-danger: #F05E5E;
+  --ps-danger-container: #5C2323;
+  --ps-danger-on-container: #FFDAD6;
+  --ps-radius-sm: 4px;
+  --ps-radius-md: 6px;
+  --ps-radius-lg: 8px;
+  --ps-font-sans: "Segoe UI", Arial, sans-serif;
+  --ps-font-display: "Segoe UI", Arial, sans-serif;
+  --ps-font-mono: Consolas, "Courier New", monospace;
+}
+
+@media (prefers-color-scheme: light) {
+  :root.ps-theme-auto {
+    --ps-bg-panel: #F2F3FD;
+    --ps-bg-surface: #ECEDF7;
+    --ps-bg-elevated: #E6E8F2;
+    --ps-bg-input: #FFFFFF;
+    --ps-bg-container: #FFFFFF;
+    --ps-bg-container-high: #E6E8F2;
+    --ps-bg-container-highest: #D8D9E3;
+    --ps-bg-preview: #1E1E1E;
+    --ps-border-subtle: #C1C6D6;
+    --ps-border-strong: #727785;
+    --ps-outline: #727785;
+    --ps-text-primary: #181C23;
+    --ps-text-secondary: #414754;
+    --ps-text-muted: #727785;
+  }
+}

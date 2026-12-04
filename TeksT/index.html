@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en" class="dark" style="color-scheme: dark;">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TeksT — Typography &amp; SFX</title>
+  <link rel="stylesheet" href="styles/tailwind.css" />
+  <link rel="stylesheet" href="styles/scanr-palette.css" />
+  <link rel="stylesheet" href="styles/themes.css" />
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="app-shell flex flex-col justify-between bg-light-surface-container-low dark:bg-dark-surface-container-low">
+
+    <!-- TOP SHELL: HEADER + PINNED PREVIEW STUDIO -->
+    <div class="top-shell bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <header class="flex items-center justify-between px-gutter-lg py-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-headline text-label-md font-bold">T</span>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">TeksT</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Typography &amp; SFX</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <button id="btn-refresh-doc" type="button" title="Sync Active Layer" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest">
+            <span class="icon-slot icon-gray" aria-hidden="true" data-icon="sync"></span>
+            <span data-design-text-token="label-md">Sync</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="p-gutter-lg flex flex-col gap-gutter-md max-w-6xl w-full mx-auto" aria-label="Non-destructive preset preview">
+        <div class="preview-stage relative flex flex-col justify-between min-h-36 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden">
+          <div class="preview-stage-meta hidden" aria-hidden="true">
+            <span id="active-preset-name">BOOM! Double Ink</span>
+            <span id="active-preset-category">Comic</span>
+            <button id="btn-edit-active" type="button">Edit</button>
+          </div>
+          <div class="preview-stage-inner flex-1 flex items-center justify-center py-gutter-md px-gutter-md">
+            <div id="live-preview-canvas" class="sfx-text-render text-center">BOOM!</div>
+          </div>
+        </div>
+
+        <div class="status-bar-row flex items-center justify-between px-gutter-md py-gutter-xs rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex items-center gap-gutter-sm">
+            <span id="status-dot" class="w-2 h-2 rounded-full bg-status-ready shrink-0"></span>
+            <span id="layer-status-label" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Photoshop Ready — Text Layer Selected</span>
+          </div>
+          <span id="layer-status-meta" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Layer: &quot;SFX_01&quot; &middot; 72pt</span>
+        </div>
+        <div id="layer-status-bar" class="layer-status-bar sr-only is-ready"></div>
+<div class="preset-actions flex flex-col gap-gutter-sm">
+        <div class="footer-actions layout-row">
+          <button id="btn-apply-selected" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="footer-btn footer-btn-primary inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 active:scale-95">
+            <span data-design-text-token="label-lg">Apply to Selected</span>
+          </button>
+          
+        </div>
+      </div>
+      </section>
+    </div>
+
+    <main class="panel-content flex-1 p-gutter-lg max-w-6xl w-full mx-auto">
+      <!-- VIEW 1: PRESET LIBRARY FOLDERS -->
+      <section id="view-library" class="view-panel is-active flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Preset Folders</h2>
+            <span id="preset-total-count" data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">16 presets</span>
+          </div>
+          <div class="preset-library-actions">
+            <button id="btn-import-presets" type="button" class="hidden" aria-hidden="true">Import Preset</button>
+            <button id="btn-export-all-presets" type="button" class="hidden" aria-hidden="true">Export All</button>
+            <button id="btn-add-folder" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-md transition-colors duration-state-change ease-state-change hover:opacity-90 active:scale-95">
+              <span class="icon-slot" aria-hidden="true" data-icon="folder_add"></span>
+              <span data-design-text-token="label-md">Add Folder</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="font-startup-status" class="font-startup-status is-checking" role="status" aria-live="polite">
+          <span id="font-startup-message">Checking preset font installation...</span>
+          <button id="btn-font-startup-review" type="button" class="hidden">Review</button>
+        </div>
+
+        <div id="folder-create-row" class="folder-create hidden">
+          <input id="folder-name-input" type="text" placeholder="Folder name..." />
+          <button id="btn-folder-cancel" type="button">Cancel</button>
+          <button id="btn-folder-create" type="button" class="primary">Create</button>
+        </div>
+
+        <label class="relative flex items-center w-full">
+          <span class="icon-slot icon-slot-absolute" aria-hidden="true" data-icon="search"></span>
+          <input id="preset-search" type="search" placeholder="Search SFX or typography preset..." class="w-full rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant pl-9 pr-gutter-md py-gutter-sm text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline focus:border-light-primary-container dark:focus:border-dark-primary-container focus:ring-0" />
+        </label>
+
+        <div id="preset-folders" class="flex flex-col gap-gutter-md"></div>
+      </section>
+
+      <!-- VIEW 2: INLINE PRESET EDITOR (Full controls) -->
+      <section id="view-editor" class="view-panel hidden flex-col gap-gutter-md">
+        <div class="flex items-center justify-between pb-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <button id="btn-back-library" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest">
+            <span class="icon-slot" aria-hidden="true" data-icon="arrow_back"></span>
+            <span data-design-text-token="label-md">Back</span>
+          </button>
+          <span id="editor-title-label" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface flex-1 text-center truncate">Edit Preset</span>
+          <button id="btn-save-preset" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-xs rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-md hover:opacity-90">
+            <span data-design-text-token="label-md">Save</span>
+          </button>
+        </div>
+
+        <div class="editor-meta grid grid-cols-1 md:grid-cols-3 gap-gutter-md p-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Preset Name</span>
+            <input id="preset-edit-name" type="text" class="rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-xs text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-dark-primary-container focus:ring-0" />
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Folder</span>
+            <select id="preset-edit-category" class="rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-xs text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-dark-primary-container focus:ring-0">
+              <option value="comic">Comic SFX</option>
+              <option value="manga">Manga SFX</option>
+              <option value="cartoon">Cartoon</option>
+              <option value="typography">Typography</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Preview Text</span>
+            <textarea id="preset-edit-sample" rows="3" class="rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-xs text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-dark-primary-container focus:ring-0 resize-y min-h-[2.5rem]" ></textarea>
+          </label>
+        </div>
+
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+          <div role="tablist" aria-label="Preset Editor Sections" class="tabs-bar layout-row p-gutter-xs rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant">
+            
+            <button role="tab" id="tab-warp" data-subtab="warp" aria-selected="true" aria-controls="subtab-warp" tabindex="0" class="seg-subtab is-active py-gutter-xs px-gutter-md rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Warp</span>
+            </button>
+            <button role="tab" id="tab-style" data-subtab="style" aria-selected="false" aria-controls="subtab-style" tabindex="-1" class="seg-subtab py-gutter-xs px-gutter-md rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Style</span>
+            </button>
+          </div>
+
+          <!-- WARP SUB-PANEL: PHOTOSHOP WARP TEXT DIALOG STYLE -->
+          <div id="subtab-warp" role="tabpanel" aria-labelledby="tab-warp" class="subtab-panel is-active mt-gutter-sm flex flex-col gap-gutter-md max-w-md w-full mx-auto">
+            <div class="p-gutter-md rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+              <!-- Header -->
+              <div class="flex items-center justify-between pb-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Warp Text</h3>
+                <span id="warp-mode-indicator" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Native PS Warp</span>
+              </div>
+
+              <!-- Warp Style: full list + quick presets -->
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Warp Style</span>
+                  <span id="warp-style-caption" data-design-text-token="mono-sm" class="warp-style-caption font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Photoshop</span>
+                </div>
+                <select id="warp-style-select" aria-label="Warp style" class="w-full rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary-container dark:focus:border-dark-primary-container focus:ring-0">
+                    <option value="none">None</option>
+                    <option value="arc">Arc</option>
+                    <option value="arcLower">Arc Lower</option>
+                    <option value="arcUpper">Arc Upper</option>
+                    <option value="arch">Arch</option>
+                    <option value="bulge">Bulge</option>
+                    <option value="shellLower">Shell Lower</option>
+                    <option value="shellUpper">Shell Upper</option>
+                    <option value="flag">Flag</option>
+                    <option value="wave">Wave</option>
+                    <option value="fish">Fish</option>
+                    <option value="rise" selected>Rise</option>
+                    <option value="fisheye">Fisheye</option>
+                    <option value="inflate">Inflate</option>
+                    <option value="squeeze">Squeeze</option>
+                    <option value="twist">Twist</option>
+                    <option value="wedge">Fan / Wedge (Custom Warp)</option>
+                    <option value="slant">Slant / Italic Shear (Custom Warp)</option>
+                </select>
+                <div class="flex flex-wrap gap-gutter-xs" role="group" aria-label="Quick warp presets">
+                  <button type="button" data-warp-preset="none" aria-pressed="false" class="warp-preset px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm">None</button>
+                  <button type="button" data-warp-preset="arc" aria-pressed="false" class="warp-preset px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm">Arc</button>
+                  <button type="button" data-warp-preset="arch" aria-pressed="false" class="warp-preset px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm">Arch</button>
+                  <button type="button" data-warp-preset="flag" aria-pressed="false" class="warp-preset px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm">Flag</button>
+                  <button type="button" data-warp-preset="wave" aria-pressed="false" class="warp-preset px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm">Wave</button>
+                  <button type="button" data-warp-preset="rise" aria-pressed="true" class="warp-preset is-active px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm">Rise</button>
+                  <button type="button" data-warp-preset="fish" aria-pressed="false" class="warp-preset px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm">Fish</button>
+                  <button type="button" data-warp-preset="twist" aria-pressed="false" class="warp-preset px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm">Twist</button>
+                </div>
+              </div>
+
+              <!-- Orientation / Direction (Horizontal | Vertical) -->
+              <div class="flex items-center gap-gutter-sm">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant w-14 shrink-0">Axis</span>
+                <div id="warp-direction-bar" class="flex-1 grid grid-cols-2 gap-gutter-xs p-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant">
+                  <button type="button" data-dir="horizontal" aria-pressed="true" class="seg-btn inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">
+                    <span class="char-glyph" aria-hidden="true">↔</span>
+                    <span data-design-text-token="label-sm">Horizontal</span>
+                  </button>
+                  <button type="button" data-dir="vertical" aria-pressed="false" class="seg-btn inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
+                    <span class="char-glyph" aria-hidden="true">↕</span>
+                    <span data-design-text-token="label-sm">Vertical</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Custom Warp Notice -->
+              <div id="warp-custom-notice" class="hidden px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-status-warn">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-status-warn">Custom Warp uses non-destructive layer transform + closest native envelope curve so text stays 100% editable.</span>
+              </div>
+
+              <!-- Warp Sliders (Bend, H-Distortion, V-Distortion) -->
+              <div class="flex flex-col gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <label class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant w-20 shrink-0">Bend</span>
+                  <input id="warp-bend" type="range" min="-100" max="100" value="24" class="ps-slider flex-1">
+                  <span id="warp-bend-val" data-design-text-token="mono-sm" class="w-12 text-right px-gutter-xs py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">24%</span>
+                </label>
+
+                <label class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant w-20 shrink-0">H-Distortion</span>
+                  <input id="warp-hdist" type="range" min="-100" max="100" value="-8" class="ps-slider flex-1">
+                  <span id="warp-hdist-val" data-design-text-token="mono-sm" class="w-12 text-right px-gutter-xs py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">-8%</span>
+                </label>
+
+                <label class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant w-20 shrink-0">V-Distortion</span>
+                  <input id="warp-vdist" type="range" min="-100" max="100" value="0" class="ps-slider flex-1">
+                  <span id="warp-vdist-val" data-design-text-token="mono-sm" class="w-12 text-right px-gutter-xs py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">0%</span>
+                </label>
+              </div>
+
+              <!-- Warp Actions -->
+              <div class="flex items-center gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <button id="btn-reset-warp" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest">
+                  <span data-design-text-token="label-sm">Reset Warp</span>
+                </button>
+                <button id="btn-apply-warp" data-component-id="button-save" data-component-type="button" data-component-variant="primary" type="button" class="flex-1 px-gutter-md py-gutter-xs rounded-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm hover:opacity-90">
+                  <span data-design-text-token="label-sm">Apply Warp Only</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- STYLE SUB-PANEL: FULL PHOTOSHOP CHARACTER & LAYER STYLE REDESIGN -->
+          <div id="subtab-style" role="tabpanel" aria-labelledby="tab-style" class="subtab-panel hidden mt-gutter-sm flex-col gap-gutter-md max-w-md w-full mx-auto">
+
+                        <!-- FONT CONTROLS (merged from the old Font tab) -->
+            <div class="p-gutter-md rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between pb-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Font</h3>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Device</span>
+              </div>
+
+              <div class="flex items-start gap-gutter-xs">
+                <span id="font-status-dot" class="font-status-dot is-warn shrink-0" aria-hidden="true"></span>
+                <div id="font-status-banner" class="font-status-text flex-1 min-w-0 text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Missing Font &quot;Permanent Marker&quot;. Applying this preset keeps the layer's current font.</div>
+              </div>
+
+              <label class="flex items-center gap-gutter-sm">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant w-14 shrink-0">Search</span>
+                <span class="flex-1 min-w-0 flex items-center gap-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm">
+                  <span class="icon-slot text-light-outline dark:text-dark-outline" aria-hidden="true" data-icon="search"></span>
+                  <input id="font-search-input" type="search" placeholder="Filter fonts..." class="flex-1 min-w-0 bg-transparent border-0 p-0 py-gutter-xs text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline focus:ring-0" />
+                </span>
+              </label>
+
+              <label class="flex items-center gap-gutter-sm">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant w-14 shrink-0">Family</span>
+                <select id="font-device-select" aria-label="Photoshop font" class="flex-1 min-w-0 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary-container dark:focus:border-dark-primary-container focus:ring-0">
+                  <option value="Permanent Marker" selected>Permanent Marker (Installed)</option>
+                  <option value="Bangers">Bangers (Installed)</option>
+                  <option value="Anton">Anton (Installed)</option>
+                  <option value="Bebas Neue">Bebas Neue (Installed)</option>
+                  <option value="Space Grotesk">Space Grotesk (Installed)</option>
+                </select>
+              </label>
+              <p id="font-results-meta" class="pl-gutter-xl text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Search to browse installed Photoshop fonts.</p>
+
+              <div class="flex items-center gap-gutter-xs pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <button id="btn-download-missing-fonts" type="button" title="Download missing fonts and installer" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm hover:opacity-90">
+                  <span class="icon-slot" aria-hidden="true" data-icon="download"></span>
+                  <span>Download</span>
+                </button>
+                <button id="btn-choose-font-file" type="button" class="flex-1 inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest">
+                  <span>Choose File</span>
+                </button>
+                <button id="btn-refresh-fonts" type="button" class="flex-1 inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest">
+                  <span>Refresh</span>
+                </button>
+              </div>
+
+              <p data-design-text-token="body-sm" class="text-body-sm leading-snug text-light-outline dark:text-dark-outline">
+                System fonts need the installer: run INSTALL-WINDOWS.bat or INSTALL-MAC.command, then hit Refresh.
+              </p>
+            </div>
+
+<button id="btn-grab-ps-style" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest">
+              <span class="char-glyph" aria-hidden="true">◎</span>
+              <span data-design-text-token="label-md">Copy Character &amp; Layer Style</span>
+            </button>
+
+            <!-- 1. PHOTOSHOP CHARACTER PANEL -->
+            <div class="p-gutter-md rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between pb-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Character</h3>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">PS Panel</span>
+              </div>
+
+              <!-- 2-Column Photoshop Character Property Grid (matches reference image) -->
+              <div class="char-grid grid grid-cols-2 gap-x-gutter-md gap-y-gutter-sm items-center">
+
+                <!-- Font Size (tT) -->
+                <label class="flex items-center gap-gutter-xs min-w-0" title="Set the font size">
+                  <span class="char-glyph" aria-hidden="true">tT</span>
+                  <div class="flex-1 flex items-center rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs">
+                    <input id="style-font-size" type="number" min="0.01" max="1296" step="1" value="72" class="w-full bg-transparent border-0 p-0 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums focus:ring-0">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">pt</span>
+                  </div>
+                </label>
+
+                <!-- Leading (A/A) -->
+                <label class="flex items-center gap-gutter-xs min-w-0" title="Set the leading">
+                  <span class="char-glyph" aria-hidden="true">A</span>
+                  <div class="flex-1 flex items-center rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs">
+                    <input id="style-leading" type="number" min="0" max="4999" step="1" value="86" class="w-full bg-transparent border-0 p-0 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums focus:ring-0">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">pt</span>
+                  </div>
+                </label>
+
+                <!-- Kerning (V/A) -->
+                <label class="flex items-center gap-gutter-xs min-w-0" title="Set the kerning between two characters">
+                  <span class="char-glyph" aria-hidden="true">V/A</span>
+                  <select id="style-auto-kerning" class="flex-1 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary-container dark:focus:border-dark-primary-container focus:ring-0">
+                    <option value="METRICS">Metrics</option>
+                    <option value="OPTICAL" selected>Optical</option>
+                    <option value="MANUAL">Manual</option>
+                  </select>
+                </label>
+
+                <!-- Tracking (VA with <->) -->
+                <label class="flex items-center gap-gutter-xs min-w-0" title="Set the tracking for the selected characters">
+                  <span class="char-glyph" aria-hidden="true">AV</span>
+                  <div class="flex-1 flex items-center rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs">
+                    <input id="style-tracking" type="number" min="-1000" max="1000" step="5" value="20" class="w-full bg-transparent border-0 p-0 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums focus:ring-0">
+                  </div>
+                </label>
+
+                <!-- Vertical Scale (↕T) -->
+                <label class="flex items-center gap-gutter-xs min-w-0" title="Vertically scale">
+                  <span class="char-glyph" aria-hidden="true">↕T</span>
+                  <div class="flex-1 flex items-center rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs">
+                    <input id="style-vscale" type="number" min="1" max="1000" step="1" value="100" class="w-full bg-transparent border-0 p-0 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums focus:ring-0">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">%</span>
+                  </div>
+                </label>
+
+                <!-- Horizontal Scale (↔T) -->
+                <label class="flex items-center gap-gutter-xs min-w-0" title="Horizontally scale">
+                  <span class="char-glyph" aria-hidden="true">↔T</span>
+                  <div class="flex-1 flex items-center rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs">
+                    <input id="style-hscale" type="number" min="1" max="1000" step="1" value="100" class="w-full bg-transparent border-0 p-0 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums focus:ring-0">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">%</span>
+                  </div>
+                </label>
+
+                <!-- Baseline Shift (Aa↑) -->
+                <label class="flex items-center gap-gutter-xs min-w-0" title="Set the baseline shift">
+                  <span class="char-glyph" aria-hidden="true">Aa↑</span>
+                  <div class="flex-1 flex items-center rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs">
+                    <input id="style-baseline-shift" type="number" min="-1296" max="1296" step="1" value="0" class="w-full bg-transparent border-0 p-0 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums focus:ring-0">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">pt</span>
+                  </div>
+                </label>
+
+                <!-- Auto Leading Toggle -->
+                <label class="flex items-center justify-between gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant cursor-pointer">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Auto Leading</span>
+                  <input id="style-auto-leading" type="checkbox" class="rounded-sm bg-light-surface-container dark:bg-dark-surface-container border-light-outline dark:border-dark-outline text-light-primary-container dark:text-dark-primary-container focus:ring-0">
+                </label>
+              </div>
+
+              <!-- Photoshop Type Formatting Icon Strip (Faux Bold, Italic, All Caps, Small Caps, Super, Sub, Underline, Strike, Ligatures) -->
+              <div class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <div class="char-icons grid grid-cols-9 gap-gutter-xs" role="group" aria-label="Character formatting toggles">
+                  <!-- Faux Bold -->
+                  <button type="button" id="toggle-faux-bold" data-toggle-target="style-faux-bold" aria-pressed="false" title="Faux Bold" class="ps-icon-toggle h-7 rounded-sm flex items-center justify-center bg-light-surface-container-low dark:bg-dark-surface-container-low border border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-headline text-title-md">
+                    <span data-design-text-token="title-md">T</span>
+                  </button>
+                  <!-- Faux Italic -->
+                  <button type="button" id="toggle-faux-italic" data-toggle-target="style-faux-italic" aria-pressed="false" title="Faux Italic" class="ps-icon-toggle h-7 rounded-sm flex items-center justify-center bg-light-surface-container-low dark:bg-dark-surface-container-low border border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-headline italic text-title-md">
+                    <span data-design-text-token="title-md">T</span>
+                  </button>
+                  <!-- All Caps (Active pressed state like Photoshop screenshot) -->
+                  <button type="button" id="toggle-all-caps" data-cap-mode="ALLCAPS" aria-pressed="true" title="All Caps" class="ps-icon-toggle h-7 rounded-sm flex items-center justify-center bg-light-surface-dim dark:bg-dark-surface-dim border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-headline font-semibold text-label-md">
+                    <span data-design-text-token="label-md">TT</span>
+                  </button>
+                  <!-- Small Caps -->
+                  <button type="button" id="toggle-small-caps" data-cap-mode="SMALLCAPS" aria-pressed="false" title="Small Caps" class="ps-icon-toggle h-7 rounded-sm flex items-center justify-center bg-light-surface-container-low dark:bg-dark-surface-container-low border border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-headline text-label-sm">
+                    <span data-design-text-token="label-sm">Tt</span>
+                  </button>
+                  <!-- Superscript -->
+                  <button type="button" id="toggle-super" data-base-mode="SUPERSCRIPT" aria-pressed="false" title="Superscript" class="ps-icon-toggle h-7 rounded-sm flex items-center justify-center bg-light-surface-container-low dark:bg-dark-surface-container-low border border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-headline text-label-sm">
+                    <span data-design-text-token="label-sm">T¹</span>
+                  </button>
+                  <!-- Subscript -->
+                  <button type="button" id="toggle-sub" data-base-mode="SUBSCRIPT" aria-pressed="false" title="Subscript" class="ps-icon-toggle h-7 rounded-sm flex items-center justify-center bg-light-surface-container-low dark:bg-dark-surface-container-low border border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-headline text-label-sm">
+                    <span data-design-text-token="label-sm">T₁</span>
+                  </button>
+                  <!-- Underline -->
+                  <button type="button" id="toggle-underline" aria-pressed="false" title="Underline" class="ps-icon-toggle h-7 rounded-sm flex items-center justify-center bg-light-surface-container-low dark:bg-dark-surface-container-low border border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-headline underline text-label-md">
+                    <span data-design-text-token="label-md">T</span>
+                  </button>
+                  <!-- Strikethrough -->
+                  <button type="button" id="toggle-strike" aria-pressed="false" title="Strikethrough" class="ps-icon-toggle h-7 rounded-sm flex items-center justify-center bg-light-surface-container-low dark:bg-dark-surface-container-low border border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-headline line-through text-label-md">
+                    <span data-design-text-token="label-md">T</span>
+                  </button>
+                  <!-- Standard Ligatures (fi) -->
+                  <button type="button" id="toggle-ligatures" data-toggle-target="style-ligatures" aria-pressed="true" title="Standard Ligatures" class="ps-icon-toggle h-7 rounded-sm flex items-center justify-center bg-light-surface-dim dark:bg-dark-surface-dim border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-body italic text-label-md">
+                    <span data-design-text-token="label-md">fi</span>
+                  </button>
+                </div>
+                <!-- Hidden backing inputs to preserve exact IDs -->
+                <input id="style-faux-bold" type="checkbox" class="hidden">
+                <input id="style-faux-italic" type="checkbox" class="hidden">
+                <input id="style-ligatures" type="checkbox" checked class="hidden">
+                <select id="style-capitalization" class="hidden"><option value="NORMAL">Normal</option><option value="ALLCAPS" selected>All Caps</option><option value="SMALLCAPS">Small Caps</option></select>
+                <select id="style-baseline" class="hidden"><option value="NORMAL" selected>Normal</option><option value="SUPERSCRIPT">Superscript</option><option value="SUBSCRIPT">Subscript</option></select>
+              </div>
+
+              <!-- Bottom Character Row: Anti-alias (aa) + Vertical Underline / Strike Mode -->
+              <div class="char-bottom grid grid-cols-2 gap-gutter-sm items-center pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <label class="flex items-center gap-gutter-xs min-w-0" title="Set the anti-aliasing method">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">aa</span>
+                  <select id="style-antialias" class="flex-1 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary-container dark:focus:border-dark-primary-container focus:ring-0">
+                    <option value="SHARP">Sharp</option>
+                    <option value="CRISP">Crisp</option>
+                    <option value="STRONG">Strong</option>
+                    <option value="SMOOTH" selected>Smooth</option>
+                    <option value="NONE">None</option>
+                  </select>
+                </label>
+
+                <label class="flex items-center gap-gutter-xs min-w-0" title="Vertical underline mode">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">V-Line</span>
+                  <select id="style-underline" class="flex-1 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary-container dark:focus:border-dark-primary-container focus:ring-0">
+                    <option value="NONE" selected>None</option>
+                    <option value="LEFTINVERTICAL">Left</option>
+                    <option value="RIGHTINVERTICAL">Right</option>
+                  </select>
+                </label>
+                <select id="style-strike-through" class="hidden"><option value="STRIKEOFF" selected>Off</option><option value="STRIKEHEIGHT">On</option><option value="STRIKEBOX">Box</option></select>
+              </div>
+            </div>
+
+            <!-- 2. PHOTOSHOP FILL / GRADIENT OVERLAY -->
+            <div class="p-gutter-md rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Fill</h3>
+                <div id="fill-type-bar" class="grid grid-cols-2 gap-gutter-xs p-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant">
+                  <button type="button" data-fill="gradient" class="seg-btn px-gutter-sm py-gutter-xs rounded-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Gradient</span>
+                  </button>
+                  <button type="button" data-fill="solid" class="seg-btn px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Solid</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Gradient Controls -->
+              <div id="fill-gradient-controls" class="flex flex-col gap-gutter-sm">
+                <!-- Photoshop Gradient Ramp Preview Bar -->
+                <div id="gradient-ramp-preview" class="h-4 w-full rounded-sm border border-light-outline-variant dark:border-dark-outline-variant" style="background: linear-gradient(90deg, #FFF23B 0%, #E51919 100%);"></div>
+
+                <div class="pair-2 grid grid-cols-2 gap-gutter-sm">
+                  <label class="flex items-center gap-gutter-xs px-gutter-xs py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant">
+                    <span class="w-5 h-4 rounded-sm border border-light-outline dark:border-dark-outline shrink-0" data-color-chip="grad-stop-0" style="background-color:#FFF23B;"></span>
+                    <input id="grad-stop-0" type="text" value="#FFF23B" class="w-full bg-transparent border-0 p-0 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface uppercase focus:ring-0">
+                  </label>
+                  <label class="flex items-center gap-gutter-xs px-gutter-xs py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant">
+                    <span class="w-5 h-4 rounded-sm border border-light-outline dark:border-dark-outline shrink-0" data-color-chip="grad-stop-1" style="background-color:#E51919;"></span>
+                    <input id="grad-stop-1" type="text" value="#E51919" class="w-full bg-transparent border-0 p-0 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface uppercase focus:ring-0">
+                  </label>
+                </div>
+
+                <label class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant w-14 shrink-0">Angle</span>
+                  <input id="grad-angle" type="range" min="-180" max="180" value="-90" class="ps-slider flex-1">
+                  <span id="grad-angle-val" data-design-text-token="mono-sm" class="w-12 text-right px-gutter-xs py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">-90°</span>
+                </label>
+              </div>
+
+              <!-- Solid Controls -->
+              <div id="fill-solid-controls" class="hidden items-center gap-gutter-sm">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant w-14 shrink-0">Color</span>
+                <label class="flex-1 flex items-center gap-gutter-xs px-gutter-xs py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant">
+                  <span class="w-6 h-4 rounded-sm border border-light-outline dark:border-dark-outline shrink-0" data-color-chip="fill-solid-color" style="background-color:#FFE600;"></span>
+                  <input id="fill-solid-color" type="text" value="#FFE600" class="w-full bg-transparent border-0 p-0 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface uppercase focus:ring-0">
+                </label>
+              </div>
+            </div>
+
+            <!-- 3. PHOTOSHOP LAYER STYLES (fx): STROKE & DROP SHADOW -->
+            <div class="p-gutter-md rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between pb-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Layer Styles</h3>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm italic text-light-on-surface-variant dark:text-dark-on-surface-variant">fx</span>
+              </div>
+
+              <!-- Stroke & Multi-Stroke -->
+              <div class="flex flex-col gap-gutter-sm">
+                <label class="flex items-center justify-between cursor-pointer">
+                  <span class="flex items-center gap-gutter-sm">
+                    <input id="stroke-enabled" type="checkbox" checked class="rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-light-outline dark:border-dark-outline text-light-primary-container dark:text-dark-primary-container focus:ring-0">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Stroke</span>
+                  </span>
+                  <span class="flex items-center gap-gutter-xs px-gutter-xs py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant">
+                    <span class="w-4 h-3 rounded-sm border border-light-outline dark:border-dark-outline shrink-0" data-color-chip="stroke-color" style="background-color:#0F0F12;"></span>
+                    <input id="stroke-color" type="text" value="#0F0F12" class="w-16 bg-transparent border-0 p-0 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface uppercase focus:ring-0">
+                  </span>
+                </label>
+
+                <label class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant w-14 shrink-0">Size</span>
+                  <input id="stroke-width" type="range" min="1" max="30" value="8" class="ps-slider flex-1">
+                  <span id="stroke-width-val" data-design-text-token="mono-sm" class="w-12 text-right px-gutter-xs py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">8 px</span>
+                </label>
+
+                <!-- Outer Double Stroke -->
+                <label class="flex items-center justify-between pt-gutter-xs cursor-pointer">
+                  <span class="flex items-center gap-gutter-sm">
+                    <input id="stroke-multi" type="checkbox" class="rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-light-outline dark:border-dark-outline text-light-primary-container dark:text-dark-primary-container focus:ring-0">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Outer Double Stroke</span>
+                  </span>
+                </label>
+
+                <div id="stroke-multi-controls" class="hidden flex-col gap-gutter-xs pl-gutter-md border-l border-light-outline-variant dark:border-dark-outline-variant">
+                  <div class="flex items-center gap-gutter-sm">
+                    <label class="flex items-center gap-gutter-xs px-gutter-xs py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant">
+                      <span class="w-4 h-3 rounded-sm border border-light-outline dark:border-dark-outline shrink-0" data-color-chip="stroke-sec-color" style="background-color:#FFFFFF;"></span>
+                      <input id="stroke-sec-color" type="text" value="#FFFFFF" class="w-16 bg-transparent border-0 p-0 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface uppercase focus:ring-0">
+                    </label>
+                    <input id="stroke-sec-width" type="range" min="2" max="45" value="14" class="ps-slider flex-1">
+                    <span id="stroke-sec-width-val" data-design-text-token="mono-sm" class="w-12 text-right px-gutter-xs py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">14 px</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Drop Shadow -->
+              <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <label class="flex items-center justify-between cursor-pointer">
+                  <span class="flex items-center gap-gutter-sm">
+                    <input id="shadow-enabled" type="checkbox" checked class="rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-light-outline dark:border-dark-outline text-light-primary-container dark:text-dark-primary-container focus:ring-0">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Drop Shadow</span>
+                  </span>
+                  <span class="flex items-center gap-gutter-xs px-gutter-xs py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant">
+                    <span class="w-4 h-3 rounded-sm border border-light-outline dark:border-dark-outline shrink-0" data-color-chip="shadow-color" style="background-color:#000000;"></span>
+                    <input id="shadow-color" type="text" value="#000000" class="w-16 bg-transparent border-0 p-0 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface uppercase focus:ring-0">
+                  </span>
+                </label>
+
+                <label class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant w-14 shrink-0">Distance</span>
+                  <input id="shadow-dist" type="range" min="0" max="40" value="10" class="ps-slider flex-1">
+                  <span id="shadow-dist-val" data-design-text-token="mono-sm" class="w-12 text-right px-gutter-xs py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">10 px</span>
+                </label>
+
+                <label class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant w-14 shrink-0">Size</span>
+                  <input id="shadow-blur" type="range" min="0" max="40" value="0" class="ps-slider flex-1">
+                  <span id="shadow-blur-val" data-design-text-token="mono-sm" class="w-12 text-right px-gutter-xs py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">0 px</span>
+                </label>
+              </div>
+
+              <!-- Additional Photoshop fx Toggles -->
+              <div class="pair-2 grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <label class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant cursor-pointer">
+                  <input id="fx-outer-glow" type="checkbox" class="rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-light-outline dark:border-dark-outline text-light-primary-container dark:text-dark-primary-container focus:ring-0">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Outer Glow</span>
+                </label>
+                <label class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant cursor-pointer">
+                  <input id="fx-inner-glow" type="checkbox" class="rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-light-outline dark:border-dark-outline text-light-primary-container dark:text-dark-primary-container focus:ring-0">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Inner Glow</span>
+                </label>
+                <label class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant cursor-pointer">
+                  <input id="fx-bevel" type="checkbox" class="rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-light-outline dark:border-dark-outline text-light-primary-container dark:text-dark-primary-container focus:ring-0">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Bevel &amp; Emboss</span>
+                </label>
+                <label class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant cursor-pointer">
+                  <input id="fx-satin" type="checkbox" class="rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-light-outline dark:border-dark-outline text-light-primary-container dark:text-dark-primary-container focus:ring-0">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Satin Sheen</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+                <div class="flex items-center gap-gutter-sm">
+          <button id="btn-save-as-new" type="button" class="flex-1 px-gutter-md py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest">
+            <span data-design-text-token="label-md">Save as Copy</span>
+          </button>
+          <button id="btn-delete-preset" type="button" class="px-gutter-lg py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-error dark:text-dark-error border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md hover:bg-light-error-container dark:hover:bg-dark-error-container">
+            <span data-design-text-token="label-md">Delete</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <div id="folder-menu" class="folder-menu hidden" role="menu" aria-label="Folder actions">
+      <button type="button" role="menuitem" data-folder-action="add-preset">
+        <span class="menu-icon" aria-hidden="true">+</span>
+        <span class="folder-menu-label">Add preset</span>
+      </button>
+
+      <button type="button" role="menuitem" data-folder-action="import-preset">
+        <span class="menu-icon" aria-hidden="true">↓</span>
+        <span class="folder-menu-label">Import presets</span>
+      </button>
+
+      <button type="button" role="menuitem" data-folder-action="export-preset">
+        <span class="menu-icon" aria-hidden="true">↑</span>
+        <span class="folder-menu-label">Export folder</span>
+      </button>
+
+      <div class="folder-menu-divider" role="separator"></div>
+
+      <button type="button" role="menuitem" data-folder-action="delete-folder" class="danger">
+        <span class="menu-icon menu-icon-delete" aria-hidden="true"></span>
+        <span class="folder-menu-label">Delete folder</span>
+      </button>
+    </div>
+
+    <div id="toast-banner" role="status" class="hidden fixed bottom-28 right-6 z-30 px-gutter-lg py-gutter-sm rounded-md bg-light-inverse-surface dark:bg-dark-inverse-surface text-light-inverse-on-surface dark:text-dark-inverse-on-surface font-label text-label-md border border-light-outline dark:border-dark-outline shadow-lg"></div>
+
+
+  </div>
+
+  <div id="preset-sharing-modal" class="preset-sharing-modal hidden" role="dialog" aria-modal="true" aria-labelledby="preset-sharing-title">
+    <div class="preset-sharing-backdrop" data-share-dismiss="true"></div>
+    <div class="preset-sharing-dialog">
+      <header class="preset-sharing-header">
+        <div>
+          <h2 id="preset-sharing-title">Import presets</h2>
+          <p id="preset-sharing-message"></p>
+        </div>
+        <button id="btn-share-close" type="button" aria-label="Close">&times;</button>
+      </header>
+      <section class="preset-sharing-content">
+        <div id="preset-sharing-list" class="preset-sharing-list"></div>
+        <div class="preset-sharing-preview">
+          <div id="preset-sharing-preview-canvas" class="preset-sharing-preview-canvas"></div>
+          <h3 id="preset-sharing-preview-name"></h3>
+          <p id="preset-sharing-preview-meta"></p>
+          <pre id="preset-sharing-preview-details"></pre>
+        </div>
+        <div id="preset-sharing-conflict" class="preset-sharing-conflict hidden">
+          <p id="preset-sharing-conflict-message"></p>
+          <label>
+            <span>New name for Rename</span>
+            <input id="preset-sharing-rename" type="text" maxlength="200" />
+          </label>
+          <p>Preset identities match exactly; presets with the same name but different identities are not treated as duplicates.</p>
+        </div>
+        <div id="preset-sharing-export-options" class="preset-sharing-export-options hidden">
+          <label>
+            <span>Fallback author (used when a preset has no author)</span>
+            <input id="preset-sharing-export-author" type="text" maxlength="100" placeholder="TeksT User" />
+          </label>
+          <p>Existing author, version, and creation metadata are preserved.</p>
+        </div>
+      </section>
+      <footer id="preset-sharing-actions" class="preset-sharing-actions">
+        <div id="preset-sharing-preview-actions">
+          <button id="btn-share-cancel" type="button">Cancel</button>
+          <button id="btn-share-import" type="button" class="primary">Import 0 presets</button>
+        </div>
+        <div id="preset-sharing-conflict-actions" class="hidden">
+          <button type="button" data-share-resolution="replace">Replace</button>
+          <button type="button" data-share-resolution="rename">Rename</button>
+          <button type="button" data-share-resolution="skip">Skip</button>
+          <button type="button" data-share-resolution="keep-both" class="primary">Keep Both</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Font Manager Modal -->
+  <div id="font-manager-modal" class="font-manager-modal hidden" role="dialog" aria-modal="true" aria-labelledby="font-manager-title">
+    <div class="font-manager-backdrop"></div>
+    <div class="font-manager-dialog">
+      <header class="font-manager-header">
+        <div>
+          <h2 id="font-manager-title" class="font-manager-title">TeksT Font Manager</h2>
+          <p id="font-manager-subtitle" class="font-manager-subtitle">Some fonts required by your presets are missing.</p>
+        </div>
+        <button id="btn-font-manager-close" type="button" class="font-manager-close" aria-label="Close">&times;</button>
+      </header>
+
+      <div id="font-manager-missing" class="font-manager-section">
+        <div id="font-manager-list" class="font-manager-list"></div>
+        <div class="font-manager-actions">
+          <button id="btn-font-download-all" type="button" class="font-manager-btn primary">Download All Fonts</button>
+          <button id="btn-font-skip" type="button" class="font-manager-btn">Skip for Now</button>
+        </div>
+      </div>
+
+      <div id="font-manager-downloading" class="font-manager-section hidden">
+        <div id="font-manager-progress-label" class="font-manager-progress-label">Downloading fonts...</div>
+        <div class="font-manager-progress-bar-wrap">
+          <div id="font-manager-progress-bar" class="font-manager-progress-bar" style="width:0%"></div>
+        </div>
+        <div class="font-manager-progress-meta">
+          <span id="font-manager-progress-pct">0%</span>
+          <span id="font-manager-progress-count">Progress: 0/0</span>
+        </div>
+        <div id="font-manager-progress-list" class="font-manager-progress-list"></div>
+        <div class="font-manager-actions">
+          <button id="btn-font-cancel" type="button" class="font-manager-btn">Cancel</button>
+        </div>
+      </div>
+
+      <div id="font-manager-complete" class="font-manager-section hidden">
+        <div id="font-manager-complete-message" class="font-manager-complete-msg">Font files downloaded and verified.</div>
+        <p id="font-manager-complete-sub" class="font-manager-complete-sub">The files are not installed yet. Export the package, run its installer manually, restart Photoshop, then check again.</p>
+        <div class="font-manager-actions">
+          <button id="btn-font-choose-folder" type="button" class="font-manager-btn primary">Choose Folder</button>
+          <button id="btn-font-install-guide" type="button" class="font-manager-btn">Install Fonts Guide</button>
+        </div>
+        <div class="font-manager-actions">
+          <button id="btn-font-check-again" type="button" class="font-manager-btn primary">Check Installed Fonts Again</button>
+          <button id="btn-font-launch-complete" type="button" class="font-manager-btn">Continue to TeksT</button>
+        </div>
+      </div>
+
+      <div id="font-manager-check" class="font-manager-section hidden">
+        <div id="font-manager-check-body" class="font-manager-complete-msg">Some fonts are still missing.</div>
+        <div id="font-manager-check-list" class="font-manager-check-list"></div>
+        <div class="font-manager-actions">
+          <button id="btn-font-download-missing" type="button" class="font-manager-btn primary">Download Missing Fonts</button>
+          <button id="btn-font-launch" type="button" class="font-manager-btn">Launch TeksT</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/bundle.js"></script>
+</body>
+</html>

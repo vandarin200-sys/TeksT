@@ -1,0 +1,1786 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #10131a;
+  color: #e0e2ec;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.panel-content {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: auto;
+}
+
+.view-panel {
+  display: none !important;
+}
+
+.view-panel.is-active {
+  display: flex !important;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.subtab-panel {
+  display: none !important;
+}
+
+.subtab-panel.is-active {
+  display: flex !important;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+.status-dot.is-warning {
+  background: #f59e0b;
+}
+
+.status-dot.is-error {
+  background: #ffb4ab;
+}
+
+.layer-status-bar.sr-only {
+  display: none;
+}
+
+.toast-banner {
+  display: none !important;
+}
+
+.toast-banner.is-visible {
+  display: block !important;
+}
+
+.seg-btn.is-active,
+.seg-subtab.is-active {
+  background-color: #1473e6;
+  color: #ffffff;
+}
+
+.toast-banner.is-error {
+  border-color: #ffb4ab;
+}
+
+.toast-banner.is-success {
+  border-color: #22c55e;
+}
+
+/* --------------------------------------------------------------------------
+   UXP layout compatibility
+   UXP has no CSS Grid and no reliable flex `gap`. The rules below replace the
+   Tailwind grid utilities with flexbox + margins and add container-width
+   responsive classes (panel-narrow / panel-medium / panel-wide) set from JS.
+   -------------------------------------------------------------------------- */
+
+html,
+body {
+  overflow: hidden;
+}
+
+body {
+  position: relative;
+}
+
+.app-shell {
+  height: 100%;
+  min-height: 0;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.app-shell > * {
+  min-width: 0;
+}
+
+.top-shell {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.app-shell > footer {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.panel-content {
+  min-height: 0;
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.panel-narrow .app-shell > footer {
+  padding: 12px;
+}
+
+.panel-narrow .top-shell section {
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+.panel-narrow .top-shell header {
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+.layout-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  min-width: 0;
+}
+
+.layout-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.layout-row > * {
+  min-width: 0;
+}
+
+/* Top preview controls: preview text / active preset split */
+.preview-controls {
+  margin: -4px;
+}
+
+.preview-controls-main,
+.preview-controls-meta {
+  margin: 4px;
+}
+
+.preview-controls-main {
+  flex: 1 1 54%;
+}
+
+.preview-controls-meta {
+  flex: 1 1 100%;
+  justify-content: flex-end;
+}
+
+.panel-narrow .preview-controls-main,
+.panel-narrow .preview-controls-meta {
+  flex-basis: 100%;
+}
+
+/* Editor meta fields: Name / Folder / Preview Text */
+.editor-meta {
+  margin: -6px;
+}
+
+.editor-meta > label {
+  flex: 1 1 28%;
+  min-width: 0;
+  margin: 6px;
+}
+
+.panel-medium .editor-meta > label {
+  flex-basis: 45%;
+}
+
+.panel-narrow .editor-meta > label {
+  flex-basis: 100%;
+}
+
+/* Font / Warp / Style tab bar */
+.tabs-bar {
+  flex-wrap: nowrap;
+}
+
+.tabs-bar > button {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.tabs-bar > button + button,
+.seg-bar > button + button {
+  margin-left: 4px;
+}
+
+/* Two-column control groups */
+.two-col {
+  margin: -6px;
+  align-items: center;
+}
+
+.two-col > * {
+  flex: 1 1 45%;
+  min-width: 0;
+  margin: 6px;
+}
+
+.panel-narrow .two-col > * {
+  flex-basis: 100%;
+}
+
+/* Horizontal segmented controls (fill type, warp direction) */
+.seg-bar {
+  flex-wrap: nowrap;
+}
+
+.seg-bar > button {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* Effect checkboxes */
+.effects-grid {
+  margin: -4px;
+}
+
+.effects-grid > label {
+  flex: 1 1 45%;
+  min-width: 0;
+  margin: 4px;
+}
+
+.panel-narrow .effects-grid > label {
+  flex-basis: 100%;
+}
+
+/* Preset library cards: 1 / 2 / 3 columns based on panel width */
+.preset-grid {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  margin: -6px;
+  align-items: stretch;
+}
+
+.preset-cell {
+  flex: 0 1 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 6px;
+  box-sizing: border-box;
+  display: flex;
+}
+
+.preset-cell > article {
+  width: 100%;
+  height: 100%;
+}
+
+.panel-medium .preset-cell,
+.panel-wide .preset-cell {
+  flex-basis: 100%;
+  max-width: 100%;
+}
+
+/* Footer action bars */
+.footer-actions,
+.footer-actions-secondary {
+  margin: -4px;
+}
+
+.footer-actions > .footer-btn,
+.footer-actions-secondary > .footer-btn {
+  margin: 4px;
+  min-width: 0;
+}
+
+.footer-btn {
+  flex: 1 1 22%;
+}
+
+.footer-btn-primary {
+  flex: 1 1 100%;
+}
+
+.footer-btn-wide {
+  flex: 2 1 60%;
+}
+
+.footer-btn-narrow {
+  flex: 1 1 25%;
+}
+
+.panel-narrow .footer-btn {
+  flex-basis: 45%;
+}
+
+.panel-narrow .footer-btn-primary {
+  flex-basis: 100%;
+}
+
+.panel-narrow .footer-btn-wide {
+  flex-basis: 60%;
+}
+
+.panel-narrow .footer-btn-narrow {
+  flex-basis: 30%;
+}
+
+/* UXP-safe colour controls: input type=color is not supported in UXP */
+.color-field {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+.color-chip {
+  display: inline-block;
+  width: 22px;
+  height: 20px;
+  flex: 0 0 22px;
+  margin-right: 4px;
+  border-radius: 3px;
+  border: 1px solid #5a5a5a;
+  box-sizing: border-box;
+}
+
+.color-hex {
+  width: 72px;
+  height: 22px;
+  flex: 0 0 72px;
+  padding: 2px 4px;
+  border-radius: 3px;
+  border: 1px solid #3a3a3a;
+  background: #1a1a1a;
+  color: #d9d9d9;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 11px;
+  box-sizing: border-box;
+}
+
+/* Inline SVG icons replace the Material Symbols icon font */
+.icon-svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.icon-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  line-height: 1;
+}
+
+.icon-slot .icon-svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+/* Fallback icon wrapper used when the host cannot build native SVG nodes. */
+.icon-svg-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  line-height: 1;
+  font-size: 13px;
+}
+
+.icon-svg-wrap .icon-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+html.is-uxp .icon-svg-wrap {
+  width: 15px;
+  height: 15px;
+  flex-basis: 15px;
+  font-size: 11px;
+}
+
+.icon-slot-absolute {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  margin-top: -9px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.is-favorite .icon-svg {
+  fill: currentColor;
+}
+
+/* Toast: UXP discourages position:fixed inside a panel */
+#toast-banner {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 112px;
+  max-width: 420px;
+  margin-left: auto;
+  z-index: 30;
+}
+
+/* Keep flex children from forcing horizontal scroll */
+.truncate {
+  min-width: 0;
+}
+
+/* Fallback for flex gap when the UXP build does not support it */
+.no-flex-gap .gap-gutter-xs > * + * {
+  margin-left: 4px;
+}
+.no-flex-gap .gap-gutter-sm > * + * {
+  margin-left: 8px;
+}
+.no-flex-gap .gap-gutter-md > * + * {
+  margin-left: 12px;
+}
+.no-flex-gap .flex-col.gap-gutter-xs > * + * {
+  margin-left: 0;
+  margin-top: 4px;
+}
+.no-flex-gap .flex-col.gap-gutter-sm > * + * {
+  margin-left: 0;
+  margin-top: 8px;
+}
+.no-flex-gap .flex-col.gap-gutter-md > * + * {
+  margin-left: 0;
+  margin-top: 12px;
+}
+
+.no-flex-gap .layout-col.gap-gutter-xs > * + * {
+  margin-left: 0;
+  margin-top: 4px;
+}
+.no-flex-gap .layout-col.gap-gutter-sm > * + * {
+  margin-left: 0;
+  margin-top: 8px;
+}
+.no-flex-gap .layout-col.gap-gutter-md > * + * {
+  margin-left: 0;
+  margin-top: 12px;
+}
+
+#live-preview-canvas.is-message {
+  display: block;
+  width: 100%;
+}
+
+.preview-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 72px;
+  width: 100%;
+  color: #a6a6a6;
+  font-size: 12px;
+  text-align: center;
+}
+
+.panel-narrow .preset-actions .footer-btn {
+  padding-top: 4px;
+  padding-bottom: 4px;
+  font-size: 11px;
+}
+
+/* Short panels: keep header, preview and Apply usable at the 480px minimum */
+.panel-short .top-shell header {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.panel-short .top-shell section {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.panel-narrow .preview-stage {
+  min-height: 104px;
+  padding: 8px 10px;
+}
+
+.panel-short .top-shell section {
+  gap: 6px;
+}
+
+.panel-short .top-shell section > * + * {
+  margin-top: 6px;
+}
+
+.panel-short .preview-stage {
+  min-height: 64px;
+  padding: 6px 10px;
+}
+
+.panel-short .preview-stage-inner {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.panel-short .status-bar-row {
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+
+.panel-short .app-shell > footer {
+  padding: 8px;
+}
+
+.panel-short .footer-btn {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.panel-short .preset-actions {
+  margin-top: 0;
+}
+
+.panel-short .preset-actions .footer-btn {
+  padding-top: 2px;
+  padding-bottom: 2px;
+  font-size: 11px;
+}
+
+.panel-short .panel-content {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   UXP compact scale
+   Photoshop renders the panel's CSS pixels noticeably larger than the browser
+   preview, so the same markup looked oversized when docked. `is-uxp` is added
+   from JS and only shrinks typography, spacing and media for the plugin host;
+   the browser preview keeps its original sizing.
+   -------------------------------------------------------------------------- */
+
+html.is-uxp body {
+  font-size: 11px;
+}
+
+html.is-uxp .text-headline-sm { font-size: 13px; line-height: 17px; }
+html.is-uxp .text-title-lg { font-size: 13px; line-height: 17px; }
+html.is-uxp .text-title-md { font-size: 12px; line-height: 16px; }
+html.is-uxp .text-body-md { font-size: 11px; line-height: 15px; }
+html.is-uxp .text-body-sm { font-size: 10px; line-height: 14px; }
+html.is-uxp .text-label-lg { font-size: 11px; line-height: 15px; }
+html.is-uxp .text-label-md { font-size: 10px; line-height: 14px; }
+html.is-uxp .text-label-sm { font-size: 9px; line-height: 13px; }
+html.is-uxp .text-mono-sm { font-size: 9px; line-height: 13px; }
+
+html.is-uxp .p-gutter-lg { padding: 10px; }
+html.is-uxp .px-gutter-lg { padding-left: 10px; padding-right: 10px; }
+html.is-uxp .p-gutter-md { padding: 8px; }
+html.is-uxp .px-gutter-md { padding-left: 8px; padding-right: 8px; }
+html.is-uxp .py-gutter-md { padding-top: 8px; padding-bottom: 8px; }
+html.is-uxp .p-gutter-xs { padding: 3px; }
+html.is-uxp .py-gutter-xs { padding-top: 3px; padding-bottom: 3px; }
+html.is-uxp .px-gutter-sm { padding-left: 6px; padding-right: 6px; }
+html.is-uxp .py-gutter-sm { padding-top: 6px; padding-bottom: 6px; }
+html.is-uxp .pt-gutter-xs { padding-top: 3px; }
+html.is-uxp .pt-gutter-sm { padding-top: 6px; }
+html.is-uxp .pb-gutter-sm { padding-bottom: 6px; }
+html.is-uxp .pl-9 { padding-left: 26px; }
+html.is-uxp .pr-gutter-md { padding-right: 8px; }
+
+html.is-uxp .gap-gutter-md { gap: 8px; }
+html.is-uxp .gap-gutter-sm { gap: 6px; }
+html.is-uxp .gap-gutter-xs { gap: 3px; }
+
+/* Reset UXP's default button chrome so buttons stay slim like the preview. */
+html.is-uxp button {
+  min-height: 0;
+  min-width: 0;
+  line-height: 1;
+  font-family: inherit;
+}
+html.is-uxp button.inline-flex,
+html.is-uxp button.flex {
+  align-items: center;
+}
+html.is-uxp .mt-gutter-md { margin-top: 8px; }
+
+html.is-uxp .min-h-36 { min-height: 96px; }
+html.is-uxp .h-14 { height: 44px; }
+html.is-uxp .w-6,
+html.is-uxp .h-6 { width: 18px; height: 18px; }
+
+html.is-uxp .icon-svg,
+html.is-uxp .icon-slot {
+  width: 15px;
+  height: 15px;
+  flex-basis: 15px;
+}
+
+html.is-uxp .icon-slot-absolute {
+  left: 8px;
+  margin-top: -7px;
+}
+
+html.is-uxp .color-chip {
+  width: 18px;
+  height: 16px;
+  flex-basis: 18px;
+}
+
+html.is-uxp .color-hex {
+  width: 64px;
+  height: 18px;
+  flex-basis: 64px;
+  font-size: 10px;
+}
+
+/* UXP has no reliable flex gap, so spacing comes from the no-flex-gap rules. */
+html.is-uxp.no-flex-gap .gap-gutter-xs > * + * { margin-left: 3px; }
+html.is-uxp.no-flex-gap .gap-gutter-sm > * + * { margin-left: 6px; }
+html.is-uxp.no-flex-gap .gap-gutter-md > * + * { margin-left: 8px; }
+html.is-uxp.no-flex-gap .flex-col.gap-gutter-xs > * + *,
+html.is-uxp.no-flex-gap .layout-col.gap-gutter-xs > * + * { margin-left: 0; margin-top: 3px; }
+html.is-uxp.no-flex-gap .flex-col.gap-gutter-sm > * + *,
+html.is-uxp.no-flex-gap .layout-col.gap-gutter-sm > * + * { margin-left: 0; margin-top: 6px; }
+html.is-uxp.no-flex-gap .flex-col.gap-gutter-md > * + *,
+html.is-uxp.no-flex-gap .layout-col.gap-gutter-md > * + * { margin-left: 0; margin-top: 8px; }
+
+html.is-uxp .two-col { margin: -4px; }
+html.is-uxp .two-col > * { margin: 4px; }
+html.is-uxp .editor-meta { margin: -4px; }
+html.is-uxp .editor-meta > label { margin: 4px; }
+html.is-uxp .effects-grid { margin: -3px; }
+html.is-uxp .effects-grid > label { margin: 3px; }
+html.is-uxp .preset-grid { margin: -4px; }
+html.is-uxp .preset-cell { padding: 4px; }
+html.is-uxp .preview-controls { margin: -3px; }
+html.is-uxp .preview-controls-main,
+html.is-uxp .preview-controls-meta { margin: 3px; }
+html.is-uxp #toast-banner { bottom: 96px; max-width: 260px; }
+html.is-uxp .preview-stage { min-height: 80px; }
+html.is-uxp .preview-stage-inner { padding-top: 4px; padding-bottom: 4px; }
+html.is-uxp .preview-controls,
+html.is-uxp .status-bar-row { display: none !important; }
+html.is-uxp #preview-warp-label { display: none !important; }
+
+/* Utility icons that should stay neutral gray (Sync, Edit Preset). */
+.icon-gray,
+html.dark .icon-gray {
+  color: #a6a6a6;
+}
+
+/* --------------------------------------------------------------------------
+   Slimmer UXP panel (second pass)
+   Everything below tightens the host view one step further than the browser
+   preview, which the user keeps as the reference size.
+   -------------------------------------------------------------------------- */
+
+html.is-uxp body {
+  font-size: 10px;
+  line-height: 1.3;
+}
+
+.font-body,
+.font-headline,
+.font-label,
+.font-title {
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.font-mono {
+  font-family: Consolas, "Courier New", monospace;
+}
+
+html.is-uxp .text-headline-sm { font-size: 12px; line-height: 16px; }
+html.is-uxp .text-title-lg { font-size: 12px; line-height: 16px; }
+html.is-uxp .text-title-md { font-size: 11px; line-height: 15px; }
+html.is-uxp .text-body-md { font-size: 10px; line-height: 14px; }
+html.is-uxp .text-body-sm { font-size: 9px; line-height: 13px; }
+html.is-uxp .text-label-lg { font-size: 10px; line-height: 14px; }
+html.is-uxp .text-label-md { font-size: 9px; line-height: 13px; }
+html.is-uxp .text-label-sm { font-size: 8px; line-height: 12px; }
+html.is-uxp .text-mono-sm { font-size: 8px; line-height: 12px; }
+
+html.is-uxp .p-gutter-lg { padding: 8px; }
+html.is-uxp .px-gutter-lg { padding-left: 8px; padding-right: 8px; }
+html.is-uxp .p-gutter-md { padding: 6px; }
+html.is-uxp .px-gutter-md { padding-left: 6px; padding-right: 6px; }
+html.is-uxp .py-gutter-md { padding-top: 6px; padding-bottom: 6px; }
+html.is-uxp .p-gutter-xs { padding: 2px; }
+html.is-uxp .py-gutter-xs { padding-top: 2px; padding-bottom: 2px; }
+html.is-uxp .px-gutter-sm { padding-left: 5px; padding-right: 5px; }
+html.is-uxp .py-gutter-sm { padding-top: 5px; padding-bottom: 5px; }
+html.is-uxp .pt-gutter-xs { padding-top: 2px; }
+html.is-uxp .pt-gutter-sm { padding-top: 5px; }
+html.is-uxp .pb-gutter-sm { padding-bottom: 5px; }
+html.is-uxp .pl-9 { padding-left: 22px; }
+html.is-uxp .pr-gutter-md { padding-right: 6px; }
+
+html.is-uxp .gap-gutter-md { gap: 6px; }
+html.is-uxp .gap-gutter-sm { gap: 4px; }
+html.is-uxp .gap-gutter-xs { gap: 2px; }
+html.is-uxp .mt-gutter-md { margin-top: 6px; }
+
+html.is-uxp .min-h-36 { min-height: 84px; }
+html.is-uxp .h-14 { height: 38px; }
+html.is-uxp .preview-stage-inner { padding-top: 3px; padding-bottom: 3px; }
+html.is-uxp .status-bar-row { min-height: 0; }
+
+html.is-uxp .icon-svg,
+html.is-uxp .icon-slot {
+  width: 14px;
+  height: 14px;
+  flex-basis: 14px;
+}
+
+html.is-uxp .icon-slot-absolute {
+  left: 7px;
+  margin-top: -7px;
+}
+
+html.is-uxp .color-chip {
+  width: 16px;
+  height: 14px;
+  flex-basis: 16px;
+}
+
+html.is-uxp .color-hex {
+  width: 58px;
+  height: 16px;
+  flex-basis: 58px;
+  font-size: 9px;
+}
+
+html.is-uxp.no-flex-gap .gap-gutter-xs > * + * { margin-left: 2px; }
+html.is-uxp.no-flex-gap .gap-gutter-sm > * + * { margin-left: 4px; }
+html.is-uxp.no-flex-gap .gap-gutter-md > * + * { margin-left: 6px; }
+html.is-uxp.no-flex-gap .flex-col.gap-gutter-xs > * + *,
+html.is-uxp.no-flex-gap .layout-col.gap-gutter-xs > * + * { margin-top: 2px; }
+html.is-uxp.no-flex-gap .flex-col.gap-gutter-sm > * + *,
+html.is-uxp.no-flex-gap .layout-col.gap-gutter-sm > * + * { margin-top: 4px; }
+html.is-uxp.no-flex-gap .flex-col.gap-gutter-md > * + *,
+html.is-uxp.no-flex-gap .layout-col.gap-gutter-md > * + * { margin-top: 6px; }
+
+html.is-uxp .preset-cell { padding: 3px; }
+html.is-uxp .preset-grid { margin: -3px; }
+
+html.is-uxp .top-shell header { padding-top: 3px; padding-bottom: 3px; }
+html.is-uxp .top-shell section { padding-top: 6px; padding-bottom: 6px; }
+html.is-uxp .panel-content { padding-top: 8px; padding-bottom: 8px; }
+
+/* Keep scrolling in flow: UXP's smooth scrolling jitters, so it is left out. */
+.panel-content {
+  overscroll-behavior: contain;
+}
+
+/* Glyph icons (SVG icons do not render on every UXP build). */
+.icon-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  font-family: "Segoe UI Emoji", "Segoe UI Symbol", "Segoe UI", Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1;
+  color: inherit;
+}
+
+html.is-uxp .icon-glyph {
+  width: 14px;
+  height: 14px;
+  flex-basis: 14px;
+  font-size: 13px;
+}
+
+.menu-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  font-family: "Segoe UI Emoji", "Segoe UI Symbol", "Segoe UI", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1;
+  color: #f0f0f0;
+}
+
+.menu-icon-delete {
+  position: relative;
+  font-size: 0;
+}
+
+.menu-icon-delete::before {
+  position: absolute;
+  top: 7px;
+  left: 5px;
+  width: 9px;
+  height: 10px;
+  border: 1.5px solid currentColor;
+  border-top: 0;
+  border-radius: 0 0 2px 2px;
+  content: "";
+}
+
+.menu-icon-delete::after {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 12px;
+  height: 2px;
+  border-top: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  content: "";
+}
+
+/* Folder kebab + right-click menu (design: referensi/folder_context_menu.html) */
+.folder-menu-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #a6a6a6;
+  cursor: pointer;
+}
+
+.folder-menu-btn:hover {
+  color: #d9d9d9;
+}
+
+.folder-menu {
+  position: absolute;
+  z-index: 40;
+  width: 200px;
+  padding: 8px 0;
+  display: flex;
+  flex-direction: column;
+  background-color: #4a4a4a;
+  border: 1px solid #6b6b6b;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.28);
+}
+
+.folder-menu.hidden {
+  display: none !important;
+}
+
+.folder-menu [role="menuitem"] {
+  appearance: none;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: #e8e8e8;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 18px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.folder-menu [role="menuitem"]:hover,
+.folder-menu [role="menuitem"]:focus-visible {
+  background-color: rgba(255, 255, 255, 0.08);
+  outline: none;
+}
+
+.folder-menu [role="menuitem"]:active {
+  background-color: rgba(255, 255, 255, 0.13);
+}
+
+.folder-menu [role="menuitem"].danger {
+  color: #f05e5e;
+}
+
+.folder-menu [role="menuitem"].danger:hover,
+.folder-menu [role="menuitem"].danger:focus-visible {
+  background-color: rgba(240, 94, 94, 0.12);
+}
+
+.folder-menu [role="menuitem"].danger:active {
+  background-color: rgba(240, 94, 94, 0.2);
+}
+
+.menu-icon {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-family: "Segoe UI Emoji", "Segoe UI Symbol", "Segoe UI", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1;
+  color: #cccccc;
+}
+
+.folder-menu [role="menuitem"].danger .menu-icon {
+  color: #f05e5e;
+}
+
+.menu-icon svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.folder-menu-label {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.folder-menu-divider {
+  height: 1px;
+  min-height: 1px;
+  margin: 6px 10px;
+  background-color: #6b6b6b;
+  flex-shrink: 0;
+  align-self: stretch;
+}
+
+/* Inline Add Folder row: lives in the library flow above the search bar so
+   UXP's native text-field overlay can never cover its buttons. */
+.folder-create {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 6px;
+  border-radius: 6px;
+  background: #24262e;
+  border: 1px solid #3a3a3a;
+  box-sizing: border-box;
+}
+
+.folder-create.hidden {
+  display: none !important;
+}
+
+.folder-create input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 24px;
+  padding: 2px 8px;
+  margin-right: 6px;
+  border-radius: 4px;
+  border: 1px solid #3a3a3a;
+  background: #1a1a1a;
+  color: #e0e2ec;
+  font-family: inherit;
+  font-size: 11px;
+  box-sizing: border-box;
+}
+
+.folder-create button {
+  flex: 0 0 auto;
+  padding: 4px 10px;
+  margin-left: 4px;
+  border-radius: 4px;
+  border: 1px solid #3a3a3a;
+  background: #2f313a;
+  color: #d9d9d9;
+  font-family: inherit;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.folder-create button.primary {
+  background: #1473e6;
+  border-color: #1473e6;
+  color: #ffffff;
+}
+
+html.is-uxp .folder-create {
+  padding: 4px;
+}
+
+html.is-uxp .folder-create input {
+  height: 22px;
+  font-size: 10px;
+}
+
+html.is-uxp .folder-create button {
+  font-size: 10px;
+  padding: 3px 8px;
+}
+
+/* --------------------------------------------------------------------------
+   Scroll & render performance (TeksT)
+   One primary scroll container (the preset list), no CSS smooth scrolling.
+   Native scrolling handles small wheel deltas; js/panel-scroll.js only smooths
+   oversized UXP touchpad jumps. Ancestors use layout containment so scrolling
+   does not recalculate the whole panel.
+   -------------------------------------------------------------------------- */
+.panel-content {
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-behavior: auto;
+  scrollbar-width: thin;
+}
+
+
+.panel-content > .view-panel {
+  min-height: 0;
+}
+
+.preset-cell {
+  /* Paint containment keeps each card's repaint inside its own box, so the
+     scroll container does not mark the whole list dirty per frame. */
+  contain: layout style paint;
+}
+
+/* Folder bodies are shown/hidden in place; no layout is rebuilt on expand. */
+.folder-body {
+  min-width: 0;
+}
+
+/* Keep transitions to colour/opacity only: no layout-triggering animation. */
+.preset-cell > article {
+  transition-property: border-color, background-color, color !important;
+}
+
+/* --------------------------------------------------------------------------
+   Narrow panels (Photoshop often docks TeksT around 320-380px)
+   Show two compact preset cards per row like the library preview instead of
+   one stretched card. Everything here overrides the Tailwind utilities, so the
+   desktop look is unchanged.
+   -------------------------------------------------------------------------- */
+.panel-narrow .preset-grid {
+  margin: -4px;
+}
+
+.panel-narrow .preset-cell {
+  flex: 0 1 100%;
+  max-width: 100%;
+  padding: 4px;
+}
+
+.panel-narrow .preset-cell > article {
+  padding: 8px;
+}
+
+.panel-narrow .preset-cell > article > div:first-child {
+  height: 46px;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+.panel-narrow .preset-cell h3 {
+  font-size: 12px;
+}
+
+.panel-narrow .preset-cell p {
+  font-size: 10px;
+}
+
+.panel-narrow .preset-cell footer {
+  padding-top: 2px;
+}
+
+.panel-narrow .preset-cell footer button:first-child {
+  padding-left: 4px;
+  padding-right: 4px;
+  min-width: 0;
+}
+
+.panel-narrow .preset-cell footer button:first-child span {
+  font-size: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.panel-narrow .preset-cell footer button:last-child {
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Font Manager Modal (TeksT)                                                */
+/* -------------------------------------------------------------------------- */
+.font-manager-modal {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.font-manager-modal.hidden { display: none !important; }
+body.font-manager-open .app-shell { visibility: hidden; }
+.font-startup-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 1px solid #3a3a3a;
+  border-radius: 4px;
+  font-size: 11px;
+}
+.font-startup-status.is-checking { color: #a6a6a6; }
+.font-startup-status.is-ready { color: #86efac; border-color: #166534; }
+.font-startup-status.is-warning { color: #ffb4ab; border-color: #9f3a32; }
+.font-startup-status button {
+  flex: 0 0 auto;
+  padding: 3px 8px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+.font-manager-backdrop { position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: rgba(0,0,0,0.65); }
+.font-manager-dialog {
+  position: relative; width: 92%; max-width: 420px; max-height: 90%;
+  display: flex; flex-direction: column; background: #1c1f27;
+  border: 1px solid #3a3a3a; border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.5); overflow: hidden;
+}
+.font-manager-header { display: flex; align-items: flex-start; justify-content: space-between; padding: 12px 14px; border-bottom: 1px solid #3a3a3a; background: #24262e; }
+.font-manager-title { margin: 0; font-size: 14px; font-weight: 700; color: #e0e2ec; }
+.font-manager-subtitle { margin: 2px 0 0; font-size: 11px; color: #a6a6a6; }
+.font-manager-close { background: transparent; border: 0; color: #a6a6a6; font-size: 18px; line-height: 1; cursor: pointer; padding: 0 4px; }
+.font-manager-close:hover { color: #e0e2ec; }
+.font-manager-section { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; overflow-y: auto; min-height: 0; flex: 1 1 auto; }
+.font-manager-section.hidden { display: none !important; }
+.font-manager-list { display: flex; flex-direction: column; gap: 8px; max-height: 260px; overflow-y: auto; }
+.font-card { background: #24262e; border: 1px solid #3a3a3a; border-radius: 6px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+.font-card-name { font-size: 13px; font-weight: 700; color: #e0e2ec; letter-spacing: 0.5px; }
+.font-card-meta { display: flex; flex-direction: column; gap: 2px; font-size: 10px; color: #a6a6a6; }
+.font-card-status { font-size: 10px; color: #ffb4ab; }
+.font-card-actions { display: flex; gap: 6px; }
+.font-card-download { padding: 4px 10px; border-radius: 4px; border: 1px solid #1473e6; background: #1473e6; color: #fff; font-size: 10px; cursor: pointer; }
+.font-card-download:disabled { opacity: 0.55; cursor: not-allowed; }
+.font-manager-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.font-manager-btn { flex: 1 1 auto; padding: 6px 10px; border-radius: 4px; border: 1px solid #3a3a3a; background: #2f313a; color: #d9d9d9; font-size: 11px; cursor: pointer; }
+.font-manager-btn.primary { background: #1473e6; border-color: #1473e6; color: #fff; }
+.font-manager-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.font-manager-progress-bar-wrap { width: 100%; height: 8px; background: #2f313a; border-radius: 4px; overflow: hidden; }
+.font-manager-progress-bar { height: 100%; background: #1473e6; transition: width 0.2s ease; }
+.font-manager-progress-label { font-size: 12px; font-weight: 600; color: #e0e2ec; }
+.font-manager-progress-meta { display: flex; justify-content: space-between; font-size: 10px; color: #a6a6a6; }
+.font-manager-progress-list { display: flex; flex-direction: column; gap: 4px; max-height: 180px; overflow-y: auto; }
+.font-progress-row { display: flex; justify-content: space-between; font-size: 10px; color: #a6a6a6; }
+.font-progress-row.done .font-progress-status { color: #22c55e; }
+.font-progress-row.downloading .font-progress-status { color: #1473e6; }
+.font-progress-row.error .font-progress-status { color: #ffb4ab; }
+.font-manager-complete-msg { font-size: 13px; font-weight: 600; color: #22c55e; }
+.font-manager-complete-sub { font-size: 11px; color: #a6a6a6; margin: 0; }
+.font-manager-check-list { display: flex; flex-direction: column; gap: 4px; max-height: 180px; overflow-y: auto; }
+.font-check-row { font-size: 11px; color: #a6a6a6; }
+.font-check-row.is-installed { color: #22c55e; }
+.font-check-row.is-missing { color: #ffb4ab; }
+.font-manager-empty { font-size: 11px; color: #a6a6a6; text-align: center; padding: 12px; }
+
+/* Preset sharing dialogs */
+.preset-library-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.preset-sharing-modal {
+  position: absolute;
+  inset: 0;
+  z-index: 110;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.preset-sharing-modal.hidden { display: none !important; }
+.preset-sharing-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+}
+.preset-sharing-dialog {
+  position: relative;
+  width: 94%;
+  max-width: 560px;
+  max-height: 92%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #1c1f27;
+  border: 1px solid #454851;
+  border-radius: 8px;
+}
+.preset-sharing-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-bottom: 1px solid #3a3a3a;
+  background: #24262e;
+}
+.preset-sharing-header h2 {
+  margin: 0;
+  color: #e0e2ec;
+  font-size: 14px;
+}
+.preset-sharing-header p {
+  margin: 4px 0 0;
+  color: #a6a6a6;
+  font-size: 11px;
+}
+.preset-sharing-header p.is-warning { color: #ffd166; }
+#btn-share-close {
+  width: auto;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: #c8c8c8;
+  font-size: 18px;
+}
+.preset-sharing-content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  padding: 12px 14px;
+  overflow-y: auto;
+}
+.preset-sharing-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+.preset-sharing-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border: 1px solid #393c44;
+  border-radius: 4px;
+}
+.preset-sharing-row.is-selected {
+  border-color: #1473e6;
+  background: #252b35;
+}
+.preset-sharing-row input {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+}
+.preset-sharing-row-select {
+  flex: 1 1 auto;
+  height: auto;
+  padding: 4px 2px;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: #e0e2ec;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.preset-sharing-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid #393c44;
+  border-radius: 5px;
+  background: #202229;
+}
+.preset-sharing-preview-canvas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 76px;
+  max-height: 110px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #111318;
+}
+.preset-sharing-preview h3 {
+  margin: 0;
+  color: #e0e2ec;
+  font-size: 13px;
+}
+.preset-sharing-preview p {
+  margin: 0;
+  color: #a6a6a6;
+  font-size: 10px;
+}
+.preset-sharing-preview pre {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  color: #c8c8c8;
+  font-size: 10px;
+  line-height: 1.45;
+  font-family: monospace;
+}
+.preset-sharing-conflict {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #d9d9d9;
+  font-size: 11px;
+}
+.preset-sharing-conflict p { margin: 0; }
+.preset-sharing-conflict label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.preset-sharing-export-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #d9d9d9;
+  font-size: 11px;
+}
+.preset-sharing-export-options label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.preset-sharing-export-options p { margin: 0; color: #a6a6a6; }
+.preset-sharing-actions {
+  padding: 10px 14px;
+  border-top: 1px solid #3a3a3a;
+  background: #24262e;
+}
+.preset-sharing-actions > div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.preset-sharing-actions button {
+  min-height: 26px;
+  padding: 4px 10px;
+  border: 1px solid #484b53;
+  border-radius: 4px;
+  background: #30333b;
+  color: #e0e2ec;
+}
+.preset-sharing-actions button.primary {
+  border-color: #1473e6;
+  background: #1473e6;
+  color: #fff;
+}
+.preset-sharing-actions button:disabled { opacity: 0.5; }
+
+/* -------------------------------------------------------------------------- */
+/* Photoshop-native compact redesign (global, UXP + preview)                   */
+/* -------------------------------------------------------------------------- */
+:root {
+  --ps-bg-panel: #1e1e1e;
+  --ps-bg-surface: #2b2b2b;
+  --ps-bg-elevated: #333333;
+  --ps-bg-input: #1a1a1a;
+  --ps-border-subtle: #3a3a3a;
+  --ps-border-strong: #5a5a5a;
+  --ps-text-primary: #d9d9d9;
+  --ps-text-secondary: #a6a6a6;
+  --ps-text-muted: #7a7a7a;
+  --ps-accent: #1473e6;
+  --ps-accent-hover: #2680eb;
+  --ps-radius-sm: 3px;
+  --ps-radius-md: 4px;
+}
+
+body {
+  background: var(--ps-bg-panel) !important;
+  color: var(--ps-text-primary) !important;
+  font-size: 11px !important;
+  line-height: 1.25 !important;
+}
+
+/* Compact radius */
+.rounded, .rounded-sm, .rounded-md, .rounded-lg {
+  border-radius: var(--ps-radius-sm) !important;
+}
+
+/* Compact inputs */
+input, select, textarea {
+  background: var(--ps-bg-input) !important;
+  color: var(--ps-text-primary) !important;
+  border: 1px solid var(--ps-border-subtle) !important;
+  border-radius: var(--ps-radius-sm) !important;
+  font-size: 11px !important;
+  padding: 2px 6px !important;
+  height: 22px !important;
+  line-height: 1.2 !important;
+}
+textarea { height: auto !important; min-height: 2.5rem !important; }
+
+/* Compact buttons */
+button {
+  border-radius: var(--ps-radius-sm) !important;
+  font-size: 11px !important;
+  height: 22px !important;
+  padding: 2px 8px !important;
+  line-height: 1.2 !important;
+}
+button.inline-flex, button.flex { align-items: center !important; }
+
+/* Tabs compact */
+.seg-subtab, .seg-btn, .tab {
+  height: 20px !important;
+  font-size: 10px !important;
+  padding: 2px 8px !important;
+  border-radius: var(--ps-radius-sm) !important;
+}
+
+/* Remove heavy shadows */
+.shadow-lg, .shadow-md, .shadow-sm { box-shadow: none !important; }
+
+/* Compact spacing overrides */
+.gap-gutter-lg { gap: 6px !important; }
+.gap-gutter-md { gap: 5px !important; }
+.gap-gutter-sm { gap: 4px !important; }
+.gap-gutter-xs { gap: 2px !important; }
+.p-gutter-lg { padding: 6px !important; }
+.px-gutter-lg { padding-left: 6px !important; padding-right: 6px !important; }
+.p-gutter-md { padding: 5px !important; }
+.px-gutter-md { padding-left: 5px !important; padding-right: 5px !important; }
+.py-gutter-md { padding-top: 5px !important; padding-bottom: 5px !important; }
+.p-gutter-xs { padding: 2px !important; }
+.px-gutter-xs { padding-left: 2px !important; padding-right: 2px !important; }
+.py-gutter-xs { padding-top: 2px !important; padding-bottom: 2px !important; }
+.pt-gutter-xs { padding-top: 2px !important; }
+.pt-gutter-sm { padding-top: 4px !important; }
+.pb-gutter-sm { padding-bottom: 4px !important; }
+
+/* Text sizes */
+.text-headline-sm { font-size: 12px !important; line-height: 1.3 !important; }
+.text-title-lg { font-size: 12px !important; line-height: 1.3 !important; }
+.text-title-md { font-size: 11px !important; line-height: 1.3 !important; }
+.text-body-md { font-size: 11px !important; line-height: 1.3 !important; }
+.text-body-sm { font-size: 10px !important; line-height: 1.3 !important; }
+.text-label-lg { font-size: 11px !important; line-height: 1.3 !important; }
+.text-label-md { font-size: 10px !important; line-height: 1.3 !important; }
+.text-label-sm { font-size: 9px !important; line-height: 1.2 !important; }
+.text-mono-sm { font-size: 10px !important; line-height: 1.2 !important; }
+
+/* Panel sections */
+.view-panel, .subtab-panel {
+  gap: 6px !important;
+}
+
+/* Compact preview stage */
+.preview-stage { min-height: 72px !important; }
+.preview-stage-inner { padding-top: 4px !important; padding-bottom: 4px !important; }
+
+/* -------------------------------------------------------------------------- */
+/* Restore reference styling for transparent inputs & range sliders             */
+/* (override global compact redesign which broke the reference style panel)     */
+/* -------------------------------------------------------------------------- */
+input.bg-transparent, select.bg-transparent, textarea.bg-transparent {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  height: auto !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+}
+
+/* Range sliders: restore track/thumb (global override forced height 22px) */
+input[type="range"] {
+  height: 3px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: #2C2C2C !important;
+  border-radius: 2px !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+}
+input[type="range"].ps-slider,
+input[type="range"].uxp-slider {
+  border: 1px solid #666666 !important;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 10px !important;
+  height: 12px !important;
+  border-radius: 2px !important;
+  background: #D0D0D0 !important;
+  border: 1px solid #1E1E1E !important;
+  cursor: pointer !important;
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  background: #FFFFFF !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Fix: reference Style/Warp panels                                             */
+/* - Tailwind forms plugin makes input[type=checkbox] higher specificity than   */
+/*   .hidden, so hidden backing inputs rendered as stray boxes. Force .hidden.  */
+/* - Restore 28px icon-toggle height (global compact button rule crushed it).    */
+/* -------------------------------------------------------------------------- */
+input.hidden, select.hidden, textarea.hidden { display: none !important; }
+
+.ps-icon-toggle {
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* UXP: CSS Grid is NOT supported (flexbox only).                              */
+/* Flex fallbacks for the Photoshop-style reference panels.                    */
+/* -------------------------------------------------------------------------- */
+.char-glyph {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ps-text-secondary, #a6a6a6);
+  white-space: nowrap;
+}
+
+html.is-uxp .editor-meta { display: flex; flex-wrap: wrap; }
+html.is-uxp .editor-meta > * { flex: 1 1 100%; min-width: 0; }
+
+html.is-uxp #warp-direction-bar { display: flex; }
+html.is-uxp #warp-direction-bar > button { flex: 1 1 0; min-width: 0; }
+
+html.is-uxp .char-grid { display: flex; flex-wrap: wrap; }
+html.is-uxp .char-grid > label { flex: 0 0 calc(50% - 7px); min-width: 0; box-sizing: border-box; }
+
+html.is-uxp .char-icons { display: flex; }
+html.is-uxp .char-icons > button { flex: 1 1 0; min-width: 0; }
+
+html.is-uxp .char-bottom { display: flex; flex-wrap: wrap; }
+html.is-uxp .char-bottom > label { flex: 0 0 calc(50% - 3px); min-width: 0; }
+
+html.is-uxp #fill-type-bar { display: flex; }
+html.is-uxp #fill-type-bar > button { flex: 1 1 0; min-width: 0; }
+
+html.is-uxp .pair-2 { display: flex; flex-wrap: wrap; }
+html.is-uxp .pair-2 > * { flex: 0 0 calc(50% - 3px); min-width: 0; }
+
+/* -------------------------------------------------------------------------- */
+/* UXP safety net: inline SVG is unsupported and is laid out as a plain block. */
+/* If any svg/path markup survives in an installed build, it can render as a   */
+/* large empty box that appears to float over the panel while scrolling.       */
+/* The Character/Warp icons use text glyphs instead, so hiding any leftover    */
+/* SVG in UXP is safe.                                                          */
+/* -------------------------------------------------------------------------- */
+html.is-uxp svg,
+html.is-uxp path,
+html.is-uxp g,
+html.is-uxp use,
+html.is-uxp circle,
+html.is-uxp rect {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* UXP: native <select> option lists render as floating labels over the panel. */
+/* main.js replaces each visible <select> with an in-flow dropdown: the native */
+/* select is hidden but kept as the value/change source.                        */
+/* -------------------------------------------------------------------------- */
+.uxp-native-select-hidden { display: none !important; }
+
+.uxp-select {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+}
+.uxp-select-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.uxp-select-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.uxp-select-caret { flex: 0 0 auto; font-size: 9px; opacity: 0.7; }
+.warp-style-caption {
+  padding: 2px 6px;
+  border: 1px solid var(--ps-border-subtle, #3a3a3a);
+  border-radius: 999px;
+}
+.uxp-select-list {
+  display: none;
+  flex-direction: column;
+  width: 100%;
+  margin-top: 3px;
+  max-height: 200px;
+  overflow-y: auto;
+  border: 1px solid var(--ps-border-subtle, #3a3a3a);
+  border-radius: 6px;
+  background: var(--ps-bg-input, #1a1a1a);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+.uxp-select-list.is-open { display: flex; }
+.uxp-select-font .uxp-select-list { max-height: 240px; }
+.uxp-select-list-heading,
+.uxp-select-group-heading {
+  flex: 0 0 auto;
+  padding: 6px 9px 4px;
+  color: var(--ps-text-secondary, #a6a6a6);
+  font-size: 9px;
+  font-weight: 700;
+}
+.uxp-select-list-heading {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--ps-border-subtle, #3a3a3a);
+}
+.uxp-select-group-heading:not(:first-child) {
+  border-top: 1px solid var(--ps-border-subtle, #3a3a3a);
+  margin-top: 3px;
+}
+
+html.is-uxp .uxp-select-btn {
+  height: auto !important;
+  min-height: 22px;
+  padding: 2px 6px !important;
+  font-size: 11px !important;
+  line-height: 1.3 !important;
+  background: var(--ps-bg-input, #1a1a1a) !important;
+  color: var(--ps-text-primary, #d9d9d9) !important;
+  border: 1px solid var(--ps-border-subtle, #3a3a3a) !important;
+  border-radius: 3px !important;
+}
+html.is-uxp .uxp-select-host-open { align-items: flex-start !important; }
+html.is-uxp .uxp-select-option {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 32px;
+  padding: 5px 8px !important;
+  font-size: 11px !important;
+  line-height: 1.25 !important;
+  text-align: left;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  color: var(--ps-text-primary, #d9d9d9) !important;
+}
+html.is-uxp .uxp-select-option:hover { background: var(--ps-bg-elevated, #333333) !important; }
+html.is-uxp .uxp-select-option.is-selected {
+  background: rgba(20, 115, 230, 0.15) !important;
+  color: var(--ps-text-primary, #d9d9d9) !important;
+}
+.uxp-select-option-indicator {
+  display: block;
+  flex: 0 0 12px;
+  color: var(--ps-accent, #1473e6);
+  font-size: 10px;
+  text-align: center;
+}
+.uxp-select-option-copy {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-left: 8px;
+}
+.uxp-select-option-title {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.uxp-select-font .uxp-select-option { min-height: 38px; }
+.uxp-select-font .uxp-select-font-sample {
+  flex: 0 0 30px;
+  margin-right: 8px;
+  color: var(--ps-text-primary, #d9d9d9);
+  font-size: 17px;
+  text-align: center;
+}
+.uxp-select-empty {
+  padding: 10px;
+  color: var(--ps-text-secondary, #a6a6a6);
+  font-size: 10px;
+}
+
+html.is-uxp .editor-syncing { pointer-events: none; }
+
+/* -------------------------------------------------------------------------- */
+/* Font status line (merged Font section)                                      */
+/* -------------------------------------------------------------------------- */
+.font-status-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  flex: 0 0 auto;
+  margin-top: 6px;
+  border-radius: 999px;
+  background: var(--ps-warn, #e8a33d);
+}
+.font-status-dot.is-ready { background: var(--ps-ready, #2d9d78); }
+.font-status-dot.is-warn { background: var(--ps-warn, #e8a33d); }
+
+/* -------------------------------------------------------------------------- */
+/* Warp quick presets                                                         */
+/* -------------------------------------------------------------------------- */
+.warp-preset { cursor: pointer; }
+.warp-preset.is-active {
+  background: var(--ps-accent, #1473e6) !important;
+  border-color: var(--ps-accent, #1473e6) !important;
+  color: #ffffff !important;
+}
